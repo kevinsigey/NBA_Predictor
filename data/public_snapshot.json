@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T05:02:11.965296+00:00",
+  "generated_at": "2026-11-29T14:53:39.744130+00:00",
   "schedule": [
     {
       "game_id": "401812480",
@@ -27304,10 +27304,10 @@
   "track_record": [],
   "prop_grading": {
     "bands": {
-      "points": 4.610510477372021,
-      "rebounds": 1.9264529895564086,
-      "assists": 1.354215222113163,
-      "threes": 0.8984399033649307
+      "points": 4.610137988117183,
+      "rebounds": 1.9262409494195067,
+      "assists": 1.354252069919626,
+      "threes": 0.8985474854536933
     },
     "counting": "Graded from the recorded predictions in the tracking store: the earliest recorded projection per player and stat, the same pick the track record counts. A row is labelled made before tip-off only where its own timestamp proves it; rows that cannot prove it are graded and labelled, not dropped.",
     "confidence_basis": "Most confident ranks the day's projections by how far the model moved from the player's own rolling average -- the mean of his previous 10 recorded games. It is the model's biggest departures from baseline, not a probability, and it is ranked only over rows whose baseline the stored record can prove.",
@@ -48940,17 +48940,17 @@
           "n": 5836,
           "mae": 5.291,
           "bias": -0.079,
-          "holdout_mae": 4.610510477372021,
+          "holdout_mae": 4.610137988117183,
           "band_n": 5836,
           "bands": [
             {
               "grade": "On the number",
-              "n": 1621,
+              "n": 1620,
               "pct": 27.8
             },
             {
               "grade": "Close",
-              "n": 1541,
+              "n": 1542,
               "pct": 26.4
             },
             {
@@ -48992,17 +48992,17 @@
           "n": 5836,
           "mae": 2.139,
           "bias": 0.035,
-          "holdout_mae": 1.9264529895564086,
+          "holdout_mae": 1.9262409494195067,
           "band_n": 5836,
           "bands": [
             {
               "grade": "On the number",
-              "n": 1735,
+              "n": 1734,
               "pct": 29.7
             },
             {
               "grade": "Close",
-              "n": 1523,
+              "n": 1524,
               "pct": 26.1
             },
             {
@@ -49044,7 +49044,7 @@
           "n": 5836,
           "mae": 1.502,
           "bias": 0.025,
-          "holdout_mae": 1.354215222113163,
+          "holdout_mae": 1.354252069919626,
           "band_n": 5836,
           "bands": [
             {
@@ -49096,7 +49096,7 @@
           "n": 5836,
           "mae": 0.955,
           "bias": 0.008,
-          "holdout_mae": 0.8984399033649307,
+          "holdout_mae": 0.8985474854536933,
           "band_n": 5836,
           "bands": [
             {
@@ -49111,12 +49111,12 @@
             },
             {
               "grade": "Off",
-              "n": 1675,
+              "n": 1676,
               "pct": 28.7
             },
             {
               "grade": "Way off",
-              "n": 800,
+              "n": 799,
               "pct": 13.7
             }
           ],
