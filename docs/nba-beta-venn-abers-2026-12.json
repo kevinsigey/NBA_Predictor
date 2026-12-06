@@ -1,0 +1,265 @@
+{
+  "issue": "kevinsigey/NBA_Predictor#186",
+  "harness": "tools/nba0_measure.py walk-forward of the served probability; calibrator fitted per window on earlier windows' out-of-fold raw served probabilities (walk_forward_metrics, min 2 windows)",
+  "n_games": 4564,
+  "n_per_window": [
+    1096,
+    1134,
+    1174,
+    1160
+  ],
+  "sigma": 13.621326481411774,
+  "n_resamples": 2000,
+  "seed": 20261205,
+  "bootstrap_unit": "game (one row per game, so resampling rows is game-clustered)",
+  "raw": {
+    "log_loss": 0.6224006651503735,
+    "brier": 0.21657177111591014,
+    "auc": 0.7026911906315039,
+    "n": 4564
+  },
+  "candidates": {
+    "beta": {
+      "bootstrap": {
+        "log_loss": {
+          "metric": "log_loss",
+          "lower_is_better": true,
+          "baseline": 0.6224006651503735,
+          "candidate": 0.6232683122905225,
+          "difference": 0.0008676471401489749,
+          "ci_low": 0.00017369355532516616,
+          "ci_high": 0.0015709918423286113,
+          "alpha": 0.05,
+          "n": 4564,
+          "n_resamples": 2000,
+          "n_resamples_used": 2000,
+          "seed": 20261205,
+          "excludes_zero": true,
+          "improved": false,
+          "p_value": 0.014992503748125937
+        },
+        "brier": {
+          "metric": "brier",
+          "lower_is_better": true,
+          "baseline": 0.21657177111591014,
+          "candidate": 0.21694280699964688,
+          "difference": 0.00037103588373674223,
+          "ci_low": 5.1190394544854e-05,
+          "ci_high": 0.0006785693780039498,
+          "alpha": 0.05,
+          "n": 4564,
+          "n_resamples": 2000,
+          "n_resamples_used": 2000,
+          "seed": 20261205,
+          "excludes_zero": true,
+          "improved": false,
+          "p_value": 0.01699150424787606
+        },
+        "auc": {
+          "metric": "auc",
+          "lower_is_better": false,
+          "baseline": 0.7026911906315039,
+          "candidate": 0.7015197403162179,
+          "difference": -0.0011714503152859823,
+          "ci_low": -0.002075102928899861,
+          "ci_high": -0.00018326518091187725,
+          "alpha": 0.05,
+          "n": 4564,
+          "n_resamples": 2000,
+          "n_resamples_used": 2000,
+          "seed": 20261205,
+          "excludes_zero": true,
+          "improved": false,
+          "p_value": 0.01899050474762619
+        }
+      },
+      "calibration_record": [
+        {
+          "window": 0,
+          "calibrated": false,
+          "n_fit_games": 0,
+          "n_fit_windows": 0,
+          "note": "not calibrated: 2 more earlier window(s) needed"
+        },
+        {
+          "window": 1,
+          "calibrated": false,
+          "n_fit_games": 1096,
+          "n_fit_windows": 1,
+          "note": "not calibrated: 1 more earlier window(s) needed"
+        },
+        {
+          "window": 2,
+          "calibrated": true,
+          "n_fit_games": 2230,
+          "n_fit_windows": 2,
+          "note": "fitted on windows 0..1 (n=2230)"
+        },
+        {
+          "window": 3,
+          "calibrated": true,
+          "n_fit_games": 3404,
+          "n_fit_windows": 3,
+          "note": "fitted on windows 0..2 (n=3404)"
+        }
+      ],
+      "calibrated_from_window": 2,
+      "n_calibrated_games": 2334,
+      "calibrated_games_only": {
+        "metric": "log_loss",
+        "lower_is_better": true,
+        "baseline": 0.6030629647888682,
+        "candidate": 0.6047595978426984,
+        "difference": 0.0016966330538301655,
+        "ci_low": 0.0002564225355554728,
+        "ci_high": 0.0030357963900025757,
+        "alpha": 0.05,
+        "n": 2334,
+        "n_resamples": 2000,
+        "n_resamples_used": 2000,
+        "seed": 20261205,
+        "excludes_zero": true,
+        "improved": false,
+        "p_value": 0.01899050474762619
+      },
+      "within_window_auc_diff": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "max_calibration_gap": {
+        "raw": 0.022068490338401636,
+        "candidate": 0.02115862791471368
+      },
+      "holm_p": 0.014992503748125937,
+      "decision": {
+        "primary_ok": false,
+        "brier_worse": true,
+        "auc_ok": false,
+        "ships": false
+      }
+    },
+    "venn_abers": {
+      "bootstrap": {
+        "log_loss": {
+          "metric": "log_loss",
+          "lower_is_better": true,
+          "baseline": 0.6224006651503735,
+          "candidate": 0.6248332685931348,
+          "difference": 0.0024326034427613052,
+          "ci_low": 0.0010963895660911992,
+          "ci_high": 0.003757314801572702,
+          "alpha": 0.05,
+          "n": 4564,
+          "n_resamples": 2000,
+          "n_resamples_used": 2000,
+          "seed": 20261205,
+          "excludes_zero": true,
+          "improved": false,
+          "p_value": 0.001999000499750125
+        },
+        "brier": {
+          "metric": "brier",
+          "lower_is_better": true,
+          "baseline": 0.21657177111591014,
+          "candidate": 0.2176309413486108,
+          "difference": 0.0010591702327006625,
+          "ci_low": 0.00048692169529285787,
+          "ci_high": 0.0016200176141161877,
+          "alpha": 0.05,
+          "n": 4564,
+          "n_resamples": 2000,
+          "n_resamples_used": 2000,
+          "seed": 20261205,
+          "excludes_zero": true,
+          "improved": false,
+          "p_value": 0.001999000499750125
+        },
+        "auc": {
+          "metric": "auc",
+          "lower_is_better": false,
+          "baseline": 0.7026911906315039,
+          "candidate": 0.6976165237784612,
+          "difference": -0.0050746668530426975,
+          "ci_low": -0.00688598338035607,
+          "ci_high": -0.003243643990200879,
+          "alpha": 0.05,
+          "n": 4564,
+          "n_resamples": 2000,
+          "n_resamples_used": 2000,
+          "seed": 20261205,
+          "excludes_zero": true,
+          "improved": false,
+          "p_value": 0.0009995002498750624
+        }
+      },
+      "calibration_record": [
+        {
+          "window": 0,
+          "calibrated": false,
+          "n_fit_games": 0,
+          "n_fit_windows": 0,
+          "note": "not calibrated: 2 more earlier window(s) needed"
+        },
+        {
+          "window": 1,
+          "calibrated": false,
+          "n_fit_games": 1096,
+          "n_fit_windows": 1,
+          "note": "not calibrated: 1 more earlier window(s) needed"
+        },
+        {
+          "window": 2,
+          "calibrated": true,
+          "n_fit_games": 2230,
+          "n_fit_windows": 2,
+          "note": "fitted on windows 0..1 (n=2230)"
+        },
+        {
+          "window": 3,
+          "calibrated": true,
+          "n_fit_games": 3404,
+          "n_fit_windows": 3,
+          "note": "fitted on windows 0..2 (n=3404)"
+        }
+      ],
+      "calibrated_from_window": 2,
+      "n_calibrated_games": 2334,
+      "calibrated_games_only": {
+        "metric": "log_loss",
+        "lower_is_better": true,
+        "baseline": 0.6030629647888682,
+        "candidate": 0.6078197780334108,
+        "difference": 0.004756813244542579,
+        "ci_low": 0.002019900626059865,
+        "ci_high": 0.00755125454102,
+        "alpha": 0.05,
+        "n": 2334,
+        "n_resamples": 2000,
+        "n_resamples_used": 2000,
+        "seed": 20261205,
+        "excludes_zero": true,
+        "improved": false,
+        "p_value": 0.0029985007496251873
+      },
+      "within_window_auc_diff": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": -0.0027581277986027386,
+        "3": -0.0026597977714075682
+      },
+      "max_calibration_gap": {
+        "raw": 0.022068490338401636,
+        "candidate": 0.0163230482821205
+      },
+      "holm_p": 0.00399800099950025,
+      "decision": {
+        "primary_ok": false,
+        "brier_worse": true,
+        "auc_ok": false,
+        "ships": false
+      }
+    }
+  }
+}
