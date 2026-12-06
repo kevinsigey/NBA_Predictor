@@ -20,7 +20,7 @@ from nba_predictor.features.context import current_streak
 from nba_predictor.features.ratings import compute_possessions
 from nba_predictor.models.game_outcome import predict_win_probability
 from nba_predictor.models.manifest import build_manifest, write_manifest
-from nba_predictor.models.probability import win_prob
+from nba_predictor.models.calibration import served_win_probabilities
 from nba_predictor.models.player_props import predict_player_stat, train_player_stat_model
 from nba_predictor.data.rosters import get_rosters
 from nba_predictor.features.early_season import shrunk_projections
@@ -599,10 +599,11 @@ def score_upcoming_games(
     margins = margin_model.predict(upcoming_frame[feature_cols])
     totals = total_model.predict(upcoming_frame[feature_cols]) + manifest_total_drift(manifest)
 
+    win_probs = served_win_probabilities(margins, margin_sigma, models_dir)
     created_at = datetime.now(timezone.utc).isoformat()
     store.insert_predictions(db_path, [
         dict(game_id=row["game_id"], created_at=created_at, model_version=model_version,
-             home_win_prob=win_prob(float(margins[i]), margin_sigma),
+             home_win_prob=win_probs[i],
              predicted_margin=float(margins[i]), predicted_total=float(totals[i]))
         for i, row in upcoming_frame.iterrows()
     ])
@@ -1101,10 +1102,11 @@ def score_and_store_predictions(
     margins = margin_model.predict(frame[feature_cols])
     totals = total_model.predict(frame[feature_cols]) + manifest_total_drift(manifest)
 
+    win_probs = served_win_probabilities(margins, margin_sigma, models_dir)
     created_at = datetime.now(timezone.utc).isoformat()
     store.insert_predictions(db_path, [
         dict(game_id=row["game_id"], created_at=created_at, model_version=model_version,
-             home_win_prob=win_prob(float(margins[i]), margin_sigma),
+             home_win_prob=win_probs[i],
              predicted_margin=float(margins[i]), predicted_total=float(totals[i]))
         for i, row in frame.iterrows()
     ])

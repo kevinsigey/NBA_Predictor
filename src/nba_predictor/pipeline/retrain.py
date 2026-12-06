@@ -1,4 +1,5 @@
 from datetime import datetime
+import json
 import logging
 from pathlib import Path
 
@@ -19,6 +20,7 @@ from nba_predictor.models.game_outcome import (
     train_total_model,
     train_win_probability_model,
 )
+from nba_predictor.models.calibration import CALIBRATION_FILE, serving_mode
 from nba_predictor.models.manifest import append_manifest_history, build_manifest, write_manifest
 from nba_predictor.models.probability import MAE_TO_SIGMA, win_prob
 
@@ -258,6 +260,15 @@ def run_retrain_pipeline(
         # manifest that advertises a model the scorer will reject. Absent means
         # "not fitted", which the scorer reports by name.
         _publish_sigma(metrics["margin"], wf_margin["pooled"]["mae"])
+        # Issue #186, flag-gated (default off writes nothing): the out-of-fold served
+        # probabilities and outcomes the serving calibrator is fitted on.
+        if serving_mode() != "off" and "residual_sigma" in metrics["margin"]:
+            sigma = metrics["margin"]["residual_sigma"]
+            (models_dir / CALIBRATION_FILE).write_text(json.dumps({
+                "kind": serving_mode(),
+                "p": [win_prob(float(m), sigma) for m in wf_margin["pooled"]["preds"]],
+                "y": [int(v > 0) for v in wf_margin["pooled"]["y"]],
+            }))
     if wf_total:
         metrics.setdefault("total", {})["wf_mae"] = wf_total["pooled"]["mae"]
         _publish_sigma(metrics["total"], wf_total["pooled"]["mae"])
