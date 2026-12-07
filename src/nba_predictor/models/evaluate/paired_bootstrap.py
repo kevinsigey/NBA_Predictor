@@ -98,6 +98,9 @@ def paired_bootstrap(
 
     lo, hi = (np.percentile(diffs_arr, [100 * alpha / 2, 100 * (1 - alpha / 2)])).tolist()
     excludes_zero = (lo > 0) or (hi < 0)
+    # Two-sided bootstrap p for "difference = 0", with the +1 correction so it is never reported as exactly 0.
+    b = len(diffs_arr)
+    p_value = min(1.0, 2 * min((np.sum(diffs_arr >= 0) + 1) / (b + 1), (np.sum(diffs_arr <= 0) + 1) / (b + 1)))
     improved = (hi < 0) if lower_is_better else (lo > 0)
 
     return {
@@ -115,6 +118,7 @@ def paired_bootstrap(
         "seed": seed,
         "excludes_zero": bool(excludes_zero),
         "improved": bool(improved and excludes_zero),
+        "p_value": float(p_value),
     }
 
 

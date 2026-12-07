@@ -97,7 +97,78 @@ def _fit_isotonic(y: np.ndarray, p: np.ndarray):
     return apply
 
 
-_FITTERS = {"platt": _fit_platt, "isotonic": _fit_isotonic, "identity": None}
+def _fit_beta(y: np.ndarray, p: np.ndarray):
+    """Beta calibration (Kull, Silva Filho & Flach 2017), the three-parameter form.
+
+    Logistic regression on [ln p, -ln(1 - p)]: q = sigmoid(a ln p - b ln(1 - p) + c).
+    Platt is the special case a = b. Both slopes are kept non-negative, as in the
+    reference implementation: when one comes out negative it is dropped and the fit
+    is redone on the other, so the map stays monotone. If what remains is still
+    non-positive the window cannot be calibrated and this raises, like Platt does.
+    """
+    p = np.clip(np.asarray(p, dtype=float), 1e-12, 1 - 1e-12)
+    feats = np.column_stack([np.log(p), -np.log1p(-p)])
+
+    def _lr(cols):
+        lr = LogisticRegression(C=1e6, solver="lbfgs").fit(feats[:, cols], y)
+        return lr.coef_[0].tolist(), float(lr.intercept_[0])
+
+    (a, b), c = _lr([0, 1])
+    if a < 0:
+        (b,), c = _lr([1])
+        a = 0.0
+    elif b < 0:
+        (a,), c = _lr([0])
+        b = 0.0
+    if a < 0 or b < 0 or (a == 0 and b == 0):
+        raise ValueError(
+            f"beta fit produced non-monotone slopes (a={a:.4f}, b={b:.4f}); the model is "
+            "anti-correlated with outcomes on this fitting window"
+        )
+
+    def apply(scores: np.ndarray) -> np.ndarray:
+        s = np.clip(np.asarray(scores, dtype=float), 1e-12, 1 - 1e-12)
+        return np.clip(_sigmoid(a * np.log(s) - b * np.log1p(-s) + c), 1e-12, 1 - 1e-12)
+
+    return apply
+
+
+def _fit_venn_abers(y: np.ndarray, p: np.ndarray):
+    """Inductive Venn-Abers (Vovk & Petej 2014), merged to one probability.
+
+    For a test score s, isotonic regression is refitted on the calibration set plus
+    (s, 0) and plus (s, 1); its values at s are p0 <= p1. They are merged with
+    p1 / (1 - p0 + p1), the log-loss-minimising single probability (Vovk et al.
+    2015). The calibration set is the earlier windows' out-of-fold predictions,
+    exactly as for the other calibrators.
+    """
+    cal_p = np.asarray(p, dtype=float)
+    cal_y = np.asarray(y, dtype=float)
+
+    def _iso_at(s: float, label: float) -> float:
+        iso = IsotonicRegression(y_min=0.0, y_max=1.0, out_of_bounds="clip")
+        iso.fit(np.append(cal_p, s), np.append(cal_y, label))
+        return float(iso.predict([s])[0])
+
+    def apply(scores: np.ndarray) -> np.ndarray:
+        scores = np.asarray(scores, dtype=float)
+        uniq, inv = np.unique(scores, return_inverse=True)
+        merged = np.empty(len(uniq))
+        for k, s in enumerate(uniq):
+            p0, p1 = _iso_at(s, 0.0), _iso_at(s, 1.0)
+            merged[k] = p1 / (1.0 - p0 + p1)
+        return np.clip(merged[inv].reshape(scores.shape), 1e-12, 1 - 1e-12)
+
+    return apply
+
+
+_FITTERS = {
+    "platt": _fit_platt,
+    "isotonic": _fit_isotonic,
+    "beta": _fit_beta,
+    "venn_abers": _fit_venn_abers,
+    "identity": None,
+}
 
 
 def platt_calibrator():
@@ -113,7 +184,7 @@ def isotonic_calibrator():
 def fit_calibrator(kind: str, y: np.ndarray, p: np.ndarray):
     """Return a callable mapping scores to calibrated probabilities.
 
-    `kind` is "platt", "isotonic" or "identity". A degenerate fit set -- one
+    `kind` is "platt", "isotonic", "beta", "venn_abers" or "identity". A degenerate fit set -- one
     class of outcome -- raises rather than quietly returning the identity: a
     window that cannot be calibrated should be visible, and a silently
     uncalibrated window is the exact thing that makes a pooled number
@@ -134,3 +205,49 @@ def fit_calibrator(kind: str, y: np.ndarray, p: np.ndarray):
 
     fitter = _FITTERS[kind]
     return IDENTITY_CALIBRATION if fitter is None else fitter(y, p)
+
+
+# --- serving gate (issue #186) ----------------------------------------------
+#: Values `NBA_WIN_CALIBRATION` may take. "off" is the default and serves the raw
+#: Phi(margin / sigma) through exactly the code path that existed before.
+SERVING_MODES = ("off", "beta", "venn_abers")
+#: Written by the retrain only when the flag is on: the walk-forward out-of-fold
+#: served probabilities and outcomes the serving calibrator is fitted on.
+CALIBRATION_FILE = "win_calibration.json"
+
+
+def serving_mode(mode: str | None = None) -> str:
+    """The configured serving mode, validated. Read at call time so a test or a
+    deploy can change it without re-importing."""
+    if mode is None:
+        from nba_predictor import config
+
+        mode = config.WIN_CALIBRATION
+    if mode not in SERVING_MODES:
+        raise ValueError(f"NBA_WIN_CALIBRATION={mode!r}; expected one of {SERVING_MODES}")
+    return mode
+
+
+def served_win_probabilities(margins, sigma: float, models_dir, mode: str | None = None) -> list[float]:
+    """The home-win probabilities to store for these predicted margins.
+
+    Off (the default): `[win_prob(m, sigma) for m in margins]`, byte for byte what
+    was served before the flag existed, and no file is read. On: the same raw
+    values mapped by a calibrator fitted on the retrain's out-of-fold served
+    probabilities; a missing calibration file raises rather than silently serving raw.
+    """
+    import json
+    from pathlib import Path
+
+    from nba_predictor.models.probability import win_prob
+
+    raw = [win_prob(float(m), sigma) for m in margins]
+    mode = serving_mode(mode)
+    if mode == "off" or not raw:
+        return raw
+    path = Path(models_dir) / CALIBRATION_FILE
+    if not path.exists():
+        raise FileNotFoundError(f"NBA_WIN_CALIBRATION={mode} but {path} is missing; retrain with the flag on")
+    data = json.loads(path.read_text())
+    fitted = fit_calibrator(mode, np.asarray(data["y"]), np.asarray(data["p"]))
+    return [float(v) for v in fitted(np.asarray(raw))]

@@ -22,6 +22,10 @@ BALLDONTLIE_API_KEY = os.environ.get("BALLDONTLIE_API_KEY")
 SPORTSBOOK_API_KEY = os.environ.get("SPORTSBOOK_API_KEY")
 ODDS_API_KEY = os.environ.get("ODDS_API_KEY")
 
+# Issue #186: calibrate the served win probability. "off" (default) | "beta" | "venn_abers".
+# Stays off unless the preregistered ship rule passes; see docs/nba-beta-venn-abers-2026-12.md.
+WIN_CALIBRATION = os.environ.get("NBA_WIN_CALIBRATION", "off").strip().lower()
+
 
 def ensure_cache_dirs() -> None:
     for name in CACHE_SUBDIRS:

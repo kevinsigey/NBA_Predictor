@@ -51,3 +51,27 @@ def ship_decision(boot: dict, gap: float, baseline_gap: float, bar: float = MAX_
         metrics_ok = bool(improved) and not worse
     return {"auc_ok": auc_ok, "missing": missing, "worse": worse, "improved": improved, "gap_ok": gap_ok,
             "ships": bool(auc_ok and metrics_ok and gap_ok)}
+
+
+def holm_adjust(p_values: dict[str, float]) -> dict[str, float]:
+    """Holm step-down adjusted p-values over one family (issue #186: the 2 calibrators)."""
+    order = sorted(p_values, key=p_values.get)
+    m, running, out = len(order), 0.0, {}
+    for i, name in enumerate(order):
+        running = max(running, min(1.0, (m - i) * p_values[name]))
+        out[name] = running
+    return out
+
+
+def calibrator_ship_decision(log_loss: dict, brier: dict, auc: dict, holm_p: float, alpha: float = 0.05) -> dict:
+    """The binding rule preregistered in issue #186, for one calibrator against the served probability.
+
+    Primary: the paired log-loss interval of (candidate - baseline) lies wholly below zero AND the Holm-adjusted p is
+    below `alpha`. Brier must not be worse (interval wholly above zero). AUC must pass the existing bar (interval lower
+    bound >= 0, i.e. it excludes a decline). All three are required.
+    """
+    primary_ok = log_loss["ci_high"] < 0 and holm_p < alpha
+    brier_worse = brier["ci_low"] > 0
+    auc_ok = auc["ci_low"] >= 0
+    return {"primary_ok": bool(primary_ok), "brier_worse": bool(brier_worse), "auc_ok": bool(auc_ok),
+            "ships": bool(primary_ok and not brier_worse and auc_ok)}
