@@ -1,6 +1,6 @@
 {
-  "model_version": "v20261206195113",
-  "trained_at": "2026-12-06T19:51:13.034385+00:00",
+  "model_version": "v20261208011039",
+  "trained_at": "2026-12-08T01:10:39.840325+00:00",
   "models": [
     "win_probability",
     "margin",
@@ -8,34 +8,34 @@
   ],
   "metrics": {
     "win_probability": {
-      "accuracy": 0.6677900818488204,
-      "log_loss": 0.6249273447028261,
-      "brier": 0.21770134041491515,
-      "auc": 0.698717072140852,
-      "sigma": 13.507113159883362,
-      "n": 4960
+      "accuracy": 0.6671476671476672,
+      "log_loss": 0.6246796541300537,
+      "brier": 0.21759194212628205,
+      "auc": 0.6991598512620459,
+      "sigma": 13.502295896281874,
+      "n": 4965
     },
     "margin": {
-      "mae": 11.490125221474678,
-      "wf_mae": 10.77711705128814,
-      "residual_sigma": 13.507113159883362
+      "mae": 11.497222549760142,
+      "wf_mae": 10.773273431035195,
+      "residual_sigma": 13.502295896281874
     },
     "total": {
-      "mae": 15.379759765716683,
-      "drift": 3.232453962464502,
-      "wf_mae": 14.968353622725573,
-      "residual_sigma": 18.76004920769964
+      "mae": 15.354412021415035,
+      "drift": 3.0123437678988365,
+      "wf_mae": 14.967122744821907,
+      "residual_sigma": 18.75850653102167
     },
     "win_classifier": {
-      "log_loss": 0.6256724853265596,
-      "brier": 0.21807738522200254,
-      "auc": 0.6969408547926684
+      "log_loss": 0.6254180516649349,
+      "brier": 0.21796515220258947,
+      "auc": 0.697370745969053
     }
   },
   "training": {
-    "n_train_games": 8312,
-    "n_holdout_games": 2077,
-    "n_current_season_games": 395,
+    "n_train_games": 8317,
+    "n_holdout_games": 2079,
+    "n_current_season_games": 402,
     "win_candidate": "logistic",
     "margin_candidate": "ridge",
     "total_candidate": "ridge"
