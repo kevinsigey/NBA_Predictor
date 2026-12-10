@@ -1,10 +1,10 @@
-// Synced from predictor-ui@bbb3208c7642. Do not edit here: change predictor-hub/packages/predictor-ui and re-run scripts/sync-ui.mjs.
+// Synced from predictor-ui@b9cb47f7e1b0. Do not edit here: change predictor-hub/packages/predictor-ui and re-run scripts/sync-ui.mjs.
 import type { ReactNode } from "react";
 import { GlobalNav, type NavEntry } from "./GlobalNav";
 import { SportTabs } from "./SportTabs";
 import type { HubTab } from "../trackRecord/HubTabs";
 
-export type Sport = "pl" | "f1" | "nfl" | "cfb" | "nba" | "hub";
+export type Sport = "pl" | "f1" | "nfl" | "cfb" | "nba" | "cbb" | "hub";
 export type SiteLink = { sport: Sport; label: string; href: string };
 export type Tab = { id: string; label: string };
 

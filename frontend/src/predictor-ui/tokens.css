@@ -1,4 +1,4 @@
-/* Synced from predictor-ui@bbb3208c7642. Do not edit here: change predictor-hub/packages/predictor-ui and re-run scripts/sync-ui.mjs. */
+/* Synced from predictor-ui@b9cb47f7e1b0. Do not edit here: change predictor-hub/packages/predictor-ui and re-run scripts/sync-ui.mjs. */
 /* Predictor family tokens. Synced into each site; import in this order:
      @import "./predictor-ui/fonts.css";
      @import "tailwindcss";
@@ -73,6 +73,10 @@
 }
 [data-sport="nba"] {
   --color-pr-accent: #ff7a1a;
+  --color-pr-accent-ink: #0b0d10;
+}
+[data-sport="cbb"] {
+  --color-pr-accent: #2fd3a0;
   --color-pr-accent-ink: #0b0d10;
 }
 [data-sport="hub"] {
