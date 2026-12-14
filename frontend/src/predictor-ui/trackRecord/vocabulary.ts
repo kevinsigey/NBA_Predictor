@@ -1,4 +1,4 @@
-// Synced from predictor-ui@bbb3208c7642. Do not edit here: change predictor-hub/packages/predictor-ui and re-run scripts/sync-ui.mjs.
+// Synced from predictor-ui@b9cb47f7e1b0. Do not edit here: change predictor-hub/packages/predictor-ui and re-run scripts/sync-ui.mjs.
 /**
  * One vocabulary for five sports.
  *
@@ -61,6 +61,7 @@ export const marketRank = (key: string): number => ORDER[key] ?? Object.keys(ORD
 /** The word each sport uses for the moment a pick must beat. */
 export const SPORT_MOMENT: Record<Sport, Moment> = {
   nba: "tip-off",
+  cbb: "tip-off",
   f1: "the session",
   pl: "kickoff",
   nfl: "kickoff",
