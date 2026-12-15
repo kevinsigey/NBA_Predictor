@@ -38,3 +38,8 @@ jobs:
             sleep $((i * 5))
           done
           echo "push kept losing the race" >&2; exit 1
+
+      # After the commit, so the snapshot still publishes: fail the run (and so email) when games are
+      # being played but the newest pick is over 48h old. Dec 2-15 2026 stayed green with 0 new picks.
+      - name: Fail if in-season picks have gone stale
+        run: python -c "from nba_predictor.public_snapshot import check_picks; check_picks()"
