@@ -424,7 +424,7 @@ def test_the_app_warms_on_startup_and_a_failed_warm_still_serves(tmp_path, monke
 
     seen = []
 
-    def _spy(db_path, schedule_path):
+    def _spy(db_path, schedule_path, **kwargs):
         seen.append((db_path, schedule_path))
         raise RuntimeError("tracking.db is locked")
 
@@ -457,3 +457,36 @@ def test_a_request_during_a_rebuild_is_served_the_previous_number_not_a_second_b
     assert len(calls) == 1, "a second build ran beside the in-flight one"
     routes._mae_by_stat(db, schedule, now=clock)  # no rebuild running: the caller rebuilds
     assert len(calls) == 2
+
+
+def test_the_other_boot_warmers_wait_for_the_first_mae_warm(monkeypatch):
+    """2026-12-15: on 2 vCPUs the box-history warmer and the two refreshers ran
+    beside the MAE warm a game popup waits on after a deploy. They now start
+    only once that first warm has finished."""
+    import asyncio
+
+    from nba_predictor.api import app as app_module
+
+    gate = {}
+    started = threading.Event()
+    monkeypatch.setattr(app_module, "start_mae_warmer", lambda *a, warmed=None, **k: gate.setdefault("e", warmed))
+    monkeypatch.setattr(app_module, "start_box_history_warmer", lambda *a, **k: started.set())
+
+    async def _enter():
+        async with app_module.lifespan(object()):
+            pass
+
+    asyncio.run(_enter())
+    assert not started.wait(timeout=0.3), "box-history warmer started before the MAE warm finished"
+    gate["e"].set()
+    assert started.wait(timeout=5), "box-history warmer never started after the MAE warm"
+
+
+def test_the_stamp_parser_cache_does_not_change_an_answer():
+    from nba_predictor.tracking import timing
+
+    a = timing._parse_utc("2026-12-15T14:00:00Z")
+    assert a == timing._parse_utc("2026-12-15T14:00:00+00:00") == timing._parse_utc("2026-12-15T09:00:00-05:00")
+    assert timing._parse_utc("2026-12-15T14:00:00") == a  # no offset is UTC
+    assert timing._instant_or_none("not a stamp") is None
+    assert timing._instant_or_none(None) is None

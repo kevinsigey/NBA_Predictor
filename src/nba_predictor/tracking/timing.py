@@ -22,6 +22,7 @@ cut against, is never presented as a pre-tip pick, because nothing here can
 prove that it was.
 """
 from datetime import datetime, time, timezone
+from functools import lru_cache
 from zoneinfo import ZoneInfo
 
 _EASTERN = ZoneInfo("America/New_York")
@@ -31,6 +32,9 @@ _EASTERN = ZoneInfo("America/New_York")
 _FALLBACK_TIP = time(12, 0)
 
 
+# Cached: a warm parses ~3.7M stamps but the live store holds ~600 distinct ones
+# (one per pipeline run), and datetimes are immutable. Failures are not cached.
+@lru_cache(maxsize=4096)
 def _parse_utc(value: str) -> datetime:
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if parsed.tzinfo is None:

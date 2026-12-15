@@ -438,13 +438,8 @@ def test_a_date_whose_warm_fails_is_retried(offline, monkeypatch):
     )
 
 
-def test_the_lifespan_starts_the_warmer():
-    """Serving must not depend on it, and it must be wired in."""
-    import inspect
-
-    assert "start_box_history_warmer" in inspect.getsource(app_mod.lifespan), (
-        "the lifespan does not start the warmer"
-    )
+# The lifespan wiring is run, not grepped: test_api_mae_warm.py::
+# test_the_other_boot_warmers_wait_for_the_first_mae_warm.
 
 
 def test_the_warmer_warms_today_and_warms_again_when_the_date_rolls_over(offline, monkeypatch):

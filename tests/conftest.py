@@ -36,7 +36,9 @@ def _no_warmers(monkeypatch):
     """
     from nba_predictor.api import app as app_module
 
-    def _noop(*args, **kwargs):
+    def _noop(*args, warmed=None, **kwargs):
+        if warmed is not None:  # release the staggered warmers at once
+            warmed.set()
         return threading.Thread(target=lambda: None)
 
     monkeypatch.setattr(app_module, "start_box_history_warmer", _noop)
