@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T07:58:46.331464+00:00",
+  "generated_at": "2026-12-15T09:18:23.782624+00:00",
   "schedule": [
     {
       "game_id": "401812480",
@@ -28966,8 +28966,8 @@
     }
   },
   "manifest": {
-    "model_version": "v20261215075554",
-    "trained_at": "2026-12-15T07:55:54.488851+00:00",
+    "model_version": "v20261215091619",
+    "trained_at": "2026-12-15T09:16:19.777559+00:00",
     "models": [
       "win_probability",
       "margin",
