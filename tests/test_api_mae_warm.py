@@ -438,3 +438,22 @@ def test_the_app_warms_on_startup_and_a_failed_warm_still_serves(tmp_path, monke
             assert client.get("/health").status_code == 200
     finally:
         app.dependency_overrides.clear()
+
+
+def test_a_request_during_a_rebuild_is_served_the_previous_number_not_a_second_build(tmp_path, monkeypatch):
+    """2026-12-15: a request that missed the cache while the warm was rebuilding
+    waited 30 s, then ran its own ~600 MB build beside it and OOM-killed the app.
+    While a rebuild holds the lock, the previous entry (inside its age bound) is served."""
+    db = _db(tmp_path)
+    calls = _counting(monkeypatch)
+    monkeypatch.setattr(routes, "MAE_COMPUTE_WAIT_SECONDS", 0.1)
+    clock = FakeClock()
+    schedule = [{"game_id": "g1"}]
+    first = routes._mae_by_stat(db, schedule, now=clock)
+    db.write_bytes(b"moved")  # the database changed: the exact key misses
+    with routes._MAE_COMPUTE_LOCK:  # a rebuild is in flight
+        served = routes._mae_by_stat(db, schedule, now=clock)
+    assert served == first
+    assert len(calls) == 1, "a second build ran beside the in-flight one"
+    routes._mae_by_stat(db, schedule, now=clock)  # no rebuild running: the caller rebuilds
+    assert len(calls) == 2

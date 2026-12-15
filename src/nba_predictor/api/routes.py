@@ -414,7 +414,26 @@ def _db_state(db_path: Path) -> tuple[int, int]:
 # computes for itself rather than waiting on a hung warm: serving must never
 # block indefinitely on the cache.
 _MAE_COMPUTE_LOCK = threading.Lock()
-MAE_COMPUTE_WAIT_SECONDS = float(os.getenv("MAE_COMPUTE_WAIT_SECONDS", "30"))
+MAE_COMPUTE_WAIT_SECONDS = float(os.getenv("MAE_COMPUTE_WAIT_SECONDS", "120"))
+
+
+def _recent_entry(cache: dict, db_path: Path, now) -> tuple | None:
+    """The newest entry for this database still inside the age bound, whatever
+    database state it was built on.
+
+    A request that finds the database moved serves this rather than rebuilding:
+    the rebuild is a ~25 s, ~600 MB bulk read on the VPS, the warmer starts one
+    within a poll of the change, and two of them at once (warm + request, or two
+    requests) were OOM-killing the 900 MB container (2026-12-15). One more
+    resolved game barely moves a per-stat MAE; the age bound still holds. Only
+    while a rebuild is running: otherwise the caller rebuilds. A warm that lands
+    while a request is mid-build gets the previous entry too; the first request
+    after that build then rebuilds, still one at a time."""
+    entries = [v for k, v in cache.items() if k[0] == str(db_path)]
+    if not entries:
+        return None
+    newest = max(entries, key=lambda e: e[0])
+    return newest if now() - newest[0] < MAE_CACHE_TTL_SECONDS else None
 
 
 def _drop_mae_entries(db_path: Path) -> None:
@@ -450,6 +469,11 @@ def _mae_record(db_path: Path, schedule: list[dict], *, now=time.monotonic) -> d
     cached = _MAE_CACHE.get(key)
     if cached is not None and now() - cached[0] < MAE_CACHE_TTL_SECONDS:
         return cached[1]
+    # A rebuild is already running (the warmer, which re-warms on every change):
+    # serve the previous number rather than queue behind it or run a second one.
+    recent = _recent_entry(_MAE_CACHE, db_path, now) if _MAE_COMPUTE_LOCK.locked() else None
+    if recent is not None:
+        return recent[1]
 
     # Wait for an in-flight compute (the startup warm, most likely) rather than
     # duplicating it, then re-check: the entry that compute produced is the one we
@@ -499,17 +523,30 @@ def _interval_calibrator(db_path: Path, schedule: list[dict], models_dir: Path, 
     cached = _INTERVAL_CALIBRATOR_CACHE.get(key)
     if cached is not None and now() - cached[0] < MAE_CACHE_TTL_SECONDS:
         return cached[1]
+    # Same bulk read as the MAE record, so the same lock and the same reuse: it
+    # was built per request with no lock, concurrently with the MAE warm.
+    recent = _recent_entry(_INTERVAL_CALIBRATOR_CACHE, db_path, now) if _MAE_COMPUTE_LOCK.locked() else None
+    if recent is not None:
+        return recent[1]
+    waited = _MAE_COMPUTE_LOCK.acquire(timeout=MAE_COMPUTE_WAIT_SECONDS)
     try:
-        calibrator = build_interval_calibrator(
-            db_path, schedule, _prop_cold_start(models_dir)
-        )
-    except Exception:  # noqa: BLE001 - an enhancement, never the page
-        logger.exception("interval calibrator unavailable for %s", db_path)
-        return None
-    for stale in [k for k in _INTERVAL_CALIBRATOR_CACHE if k[0] == str(db_path)]:
-        del _INTERVAL_CALIBRATOR_CACHE[stale]
-    _INTERVAL_CALIBRATOR_CACHE[key] = (now(), calibrator)
-    return calibrator
+        cached = _INTERVAL_CALIBRATOR_CACHE.get(key)
+        if cached is not None and now() - cached[0] < MAE_CACHE_TTL_SECONDS:
+            return cached[1]
+        try:
+            calibrator = build_interval_calibrator(
+                db_path, schedule, _prop_cold_start(models_dir)
+            )
+        except Exception:  # noqa: BLE001 - an enhancement, never the page
+            logger.exception("interval calibrator unavailable for %s", db_path)
+            return None
+        for stale in [k for k in _INTERVAL_CALIBRATOR_CACHE if k[0] == str(db_path)]:
+            del _INTERVAL_CALIBRATOR_CACHE[stale]
+        _INTERVAL_CALIBRATOR_CACHE[key] = (now(), calibrator)
+        return calibrator
+    finally:
+        if waited:
+            _MAE_COMPUTE_LOCK.release()
 
 
 def _rows_per_stat(rows: list[dict]) -> dict[str, int]:
@@ -549,6 +586,9 @@ def warm_mae_cache(db_path: Path, schedule: list[dict], *, now=time.monotonic) -
     except Exception as exc:  # noqa: BLE001 - reported, not raised: see docstring
         logger.error("MAE cache warm failed for %s: %s: %s", db_path, type(exc).__name__, exc)
         return False
+    # The interval calibrator rides the same warm, so no request builds it either.
+    # It never raises (an enhancement, never the page).
+    _interval_calibrator(db_path, schedule, get_models_dir(), now=now)
     return True
 
 
