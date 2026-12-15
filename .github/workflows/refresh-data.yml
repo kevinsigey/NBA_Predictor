@@ -66,4 +66,14 @@ jobs:
           python -c "import sqlite3,os;c=sqlite3.connect(os.environ['DB']);c.execute('CREATE TABLE export_meta(run_id TEXT, sha TEXT)');c.execute('INSERT INTO export_meta VALUES (?, ?)',(os.environ['GITHUB_RUN_ID'], os.environ['SHA']));c.commit()"
           gzip -c "$DB" > "$RUNNER_TEMP/ci_tracking.db.gz"
           gh release view data-latest >/dev/null 2>&1 || gh release create data-latest --title "Latest scored rows (CI)" --notes "Overwritten by every Refresh NBA Data run; read by pipeline/sync_from_ci.py on the VPS." --latest=false
+          # The runner's ESPN cache for what the server's live routes read from it (final-game box
+          # scores, which never change, and the rosters). Uploaded before the rows: the sync reads both
+          # once it sees a new run.
+          # Nothing to pack (no finished games in the window) skips the upload rather than failing the
+          # step before the rows go up; the sync tolerates a missing or stale cache asset.
+          find data/cache/espn -maxdepth 1 \( -name 'boxscore_*.json' -o -name 'player_boxscore_*.json' -o -name 'rosters_current.json' \) -printf '%P\n' > "$RUNNER_TEMP/espn_files.txt" 2>/dev/null || true
+          if [ -s "$RUNNER_TEMP/espn_files.txt" ]; then
+            tar -czf "$RUNNER_TEMP/espn_cache.tgz" -C data/cache/espn -T "$RUNNER_TEMP/espn_files.txt"
+            gh release upload data-latest "$RUNNER_TEMP/espn_cache.tgz" --clobber
+          fi
           gh release upload data-latest "$RUNNER_TEMP/ci_tracking.db.gz" --clobber

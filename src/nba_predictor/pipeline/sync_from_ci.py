@@ -17,6 +17,8 @@ import gzip
 import io
 import json
 import os
+import re
+import tarfile
 import shutil
 import sqlite3
 import tempfile
@@ -31,6 +33,11 @@ RAW_ROOT = f"https://raw.githubusercontent.com/{REPO}"
 RAW = f"{RAW_ROOT}/main"
 CONTENTS = f"https://api.github.com/repos/{REPO}/contents"
 EXPORT_URL = f"https://github.com/{REPO}/releases/download/data-latest/ci_tracking.db.gz"
+ESPN_CACHE_URL = f"https://github.com/{REPO}/releases/download/data-latest/espn_cache.tgz"
+# Only these names are ever unpacked, flat into the ESPN cache dir: a final game's box scores never
+# change, so an existing file is kept; the roster file is replaced.
+_BOX_NAME = re.compile(r"^(player_)?boxscore_\d+\.json$")
+_ROSTER_NAME = "rosters_current.json"
 
 
 def _get(url: str) -> bytes:
@@ -137,6 +144,37 @@ def sync(log=print) -> bool:
     return True
 
 
+def unpack_espn_cache(tgz: bytes, cache_dir: Path) -> int:
+    """The CI runner's box scores and rosters into the server's ESPN cache. Returns files written.
+    The props route and the box-score history read final games' box scores from here; the server
+    cannot fetch them itself (ESPN answers it 403)."""
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    written = 0
+    with tarfile.open(fileobj=io.BytesIO(tgz), mode="r:gz") as tar:
+        for member in tar.getmembers():
+            name = member.name
+            if not member.isfile() or not (_BOX_NAME.match(name) or name == _ROSTER_NAME):
+                continue
+            dest = cache_dir / name
+            if dest.exists() and name != _ROSTER_NAME:
+                continue
+            _write_atomic(dest, tar.extractfile(member).read())
+            os.utime(dest, (member.mtime, member.mtime))
+            written += 1
+    return written
+
+
+def sync_espn_cache(log=print) -> None:
+    from nba_predictor.data import espn
+
+    try:
+        n = unpack_espn_cache(_get(ESPN_CACHE_URL), espn.ESPN_CACHE_DIR)
+    except Exception as exc:  # noqa: BLE001 - the rows and files still sync without it
+        log(f"  ESPN cache from CI unavailable: {exc}")
+        return
+    log(f"  unpacked {n} ESPN cache files from CI")
+
+
 def injury_rows(lines: list[dict]) -> tuple[list[dict], str]:
     """The latest snapshot in a collected log, in get_injuries' shape, and when it was seen."""
     from nba_predictor.data.espn import _NAME_TO_ABBREVIATION
@@ -174,6 +212,7 @@ def sync_injuries(log=print) -> None:
 def run_sync(log=print) -> dict:
     summary: dict = {}
     sync_injuries(log)
+    sync_espn_cache(log)
     summary["imported"] = sync(log)
     if summary["imported"]:
         from nba_predictor.pipeline.refresh_full import run_market_passes

@@ -505,6 +505,16 @@ it("names the teams and writes dates in words", async () => {
   expect(screen.queryByText("2026-01-01")).not.toBeInTheDocument();
 });
 
+it("a refused props ranking leaves the rest of the game showing", async () => {
+  vi.mocked(api.getGameDetail).mockResolvedValue(detail);
+  vi.mocked(api.getGamePlayers).mockRejectedValue(new Error("503"));
+
+  render(<GameDetailModal gameId="g1" onClose={() => {}} />);
+
+  expect(await screen.findByRole("heading", { name: "Heat at Celtics" })).toBeInTheDocument();
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+});
+
 it("is a labelled dialog, and a failed load offers Try again", async () => {
   vi.mocked(api.getGameDetail).mockRejectedValueOnce(new Error("x")).mockResolvedValue(detail);
   vi.mocked(api.getGamePlayers).mockResolvedValue(players);
