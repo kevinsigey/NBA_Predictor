@@ -42,3 +42,8 @@ def test_no_games_near_now_is_the_off_season_and_passes(tmp_path):
 def test_games_scheduled_but_no_history_at_all_fails(tmp_path):
     with pytest.raises(StalePicks):
         assert_picks_fresh(*write(tmp_path, [], [10]), now=NOW)
+
+
+def test_the_day_after_the_last_game_before_a_break_is_not_an_alarm(tmp_path):
+    # Last game tipped 30h ago, its pick was made 60h ago, nothing scheduled ahead (All-Star break).
+    assert assert_picks_fresh(*write(tmp_path, [60], [-30]), now=NOW) is None
