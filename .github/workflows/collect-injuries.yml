@@ -2,15 +2,16 @@ name: Collect NBA injury reports
 
 # Free, public, no key: stores ESPN's league-wide injury report with the time we saw it, into
 # data/injuries/*.jsonl.gz (one file per UTC day). ESPN keeps no history, and a model that discounts
-# Out/Doubtful/Questionable players needs to learn what each status actually meant. Four looks a day:
-# morning, early afternoon, after the ~5pm ET official report, and late evening.
+# Out/Doubtful/Questionable players needs to learn what each status actually meant. Looked at hourly
+# through game hours (see the schedule below).
 
 on:
   schedule:
+    # Hourly through NBA game hours (14:00-04:00 UTC) plus a morning read: the VPS serves this
+    # log as its injury report (ESPN refuses the server), and drops a report older than 6h.
     - cron: "30 12 * * *"
-    - cron: "30 17 * * *"
-    - cron: "45 21 * * *"
-    - cron: "30 1 * * *"
+    - cron: "15 14-23 * * *"
+    - cron: "15 0-4 * * *"
   workflow_dispatch: {}
 
 permissions:

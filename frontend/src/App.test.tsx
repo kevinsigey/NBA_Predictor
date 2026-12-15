@@ -68,13 +68,13 @@ describe("App family frame", () => {
   });
 
   it("marks the page tab that matches the route, including on a deep link", () => {
-    renderAt("/calibration-report");
+    renderAt("/model");
     const pages = screen.getByRole("tablist", { name: "Pages" });
-    expect(within(pages).getByRole("tab", { name: "Calibration" })).toHaveAttribute("aria-selected", "true");
+    expect(within(pages).getByRole("tab", { name: "Model" })).toHaveAttribute("aria-selected", "true");
     expect(within(pages).getByRole("tab", { name: "Games" })).not.toHaveAttribute("aria-selected", "true");
     expect(
       within(pages).getAllByRole("tab").map((b) => b.textContent),
-    ).toEqual(["Games", "Teams", "Players", "Track record", "Calibration", "Model"]);
+    ).toEqual(["Games", "Teams", "Players", "Track record", "Model"]);
   });
 
   it("sends the old standings link to the Teams page", async () => {
@@ -91,7 +91,8 @@ describe("App family frame", () => {
     expect(within(pages).getByRole("tab", { name: "Teams" })).toHaveAttribute("aria-selected", "true");
   });
 
-  it("sends the old prop-grading link to the track record, where the tracking aggregates live", async () => {
+  // The calibration table repeated the record's own calibration chart.
+  it.each(["/prop-grading", "/calibration-report"])("sends the old %s link to the track record", async (path) => {
     // Not the blanket empty mock: the record panel reads fields off the
     // vs-market object, and an array wearing its place would throw in an
     // effect -- the real API always answers the object.
@@ -106,7 +107,7 @@ describe("App family frame", () => {
       return { ok: true, json: async () => body } as Response;
     });
     render(
-      <MemoryRouter initialEntries={["/prop-grading"]}>
+      <MemoryRouter initialEntries={[path]}>
         <App />
       </MemoryRouter>
     );
@@ -118,7 +119,8 @@ describe("App family frame", () => {
 
   it("navigates when a page tab is pressed", async () => {
     renderAt("/");
-    await userEvent.click(screen.getByRole("tab", { name: "Calibration" }));
-    expect(screen.getByRole("tab", { name: "Calibration" })).toHaveAttribute("aria-selected", "true");
+    await userEvent.click(screen.getByRole("tab", { name: "Model" }));
+    expect(screen.getByRole("tab", { name: "Model" })).toHaveAttribute("aria-selected", "true");
+
   });
 });

@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 
 import requests
-from tenacity import retry, stop_after_attempt, wait_exponential
+from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
 
 from nba_predictor import config
 from nba_predictor.data.team_reference import TEAMS
@@ -31,6 +31,10 @@ ESPN_CACHE_DIR = config.CACHE_DIR / "espn"
 # against the request volume; a refetch that fails raises (the route answers 503)
 # rather than serving a report older than this.
 INJURY_CACHE_TTL_SECONDS = int(os.getenv("INJURY_CACHE_TTL_SECONDS", "900"))
+# When ESPN cannot be reached, a report this young is still served rather than none. ESPN has answered the VPS
+# 403 since 2 Dec 2026; there the report is written into the cache from the GitHub-collected log
+# (pipeline/sync_from_ci.py), with the file's mtime set to when ESPN published it, so its age stays honest.
+INJURY_FALLBACK_MAX_AGE_SECONDS = int(os.getenv("INJURY_FALLBACK_MAX_AGE_SECONDS", str(6 * 3600)))
 
 # ESPN uses a handful of abbreviations that differ from team_reference's.
 ESPN_ABBREVIATION_MAP = {
@@ -79,7 +83,15 @@ def _save_cache(endpoint: str, id_value: str, data: dict) -> None:
         json.dump(data, f, indent=2)
 
 
-@retry(stop=stop_after_attempt(5), wait=wait_exponential(multiplier=1, min=1, max=32), reraise=True)
+def _is_transient(exc: BaseException) -> bool:
+    """A 4xx is ESPN's answer, not a blip: retrying a 403 only made every caller wait ~15s to fail.
+    408 and 429 are the exceptions -- a timeout and a rate limit are worth riding out."""
+    status = getattr(getattr(exc, "response", None), "status_code", 0) or 0
+    return not (400 <= status < 500 and status not in (408, 429))
+
+
+@retry(stop=stop_after_attempt(5), wait=wait_exponential(multiplier=1, min=1, max=32), reraise=True,
+       retry=retry_if_exception(_is_transient))
 def _fetch_json(url: str, params: dict | None = None) -> dict:
     _throttle()
     response = requests.get(url, params=params, timeout=30)
@@ -342,7 +354,16 @@ def get_injuries() -> list[dict]:
     ):
         return cached["injuries"]
 
-    data = _fetch_json(f"{ESPN_SITE_BASE}/injuries")
+    try:
+        data = _fetch_json(f"{ESPN_SITE_BASE}/injuries")
+    except Exception:
+        if (
+            cached is not None
+            and _cached_injuries_have_ids(cached.get("injuries"))
+            and _cache_age_seconds("injuries", "current") < INJURY_FALLBACK_MAX_AGE_SECONDS
+        ):
+            return cached["injuries"]
+        raise
 
     injuries = []
     for team_block in data.get("injuries", []):

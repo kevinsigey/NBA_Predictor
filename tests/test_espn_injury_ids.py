@@ -218,11 +218,13 @@ def test_a_fresh_cached_report_is_still_reused(monkeypatch, clear_cache):
 
 
 def test_a_failed_refetch_of_an_expired_report_raises_rather_than_serving_stale(monkeypatch, clear_cache):
+    """Past the fallback window (a report too old to trust even with ESPN down) the gate refuses.
+    Inside it, see tests/test_sync_from_ci.py: ESPN refuses the VPS outright since Dec 2026."""
     import os, time
     monkeypatch.setattr(espn, "_fetch_json", lambda *a, **k: {"injuries": [_team_block("Boston Celtics", [_entry("Jayson Tatum")])]})
     espn.get_injuries()
     cache_file = next(clear_cache.glob("injuries_*.json"))
-    old = time.time() - (espn.INJURY_CACHE_TTL_SECONDS + 60)
+    old = time.time() - (espn.INJURY_FALLBACK_MAX_AGE_SECONDS + 60)
     os.utime(cache_file, (old, old))
 
     def _boom(*a, **k):

@@ -18,6 +18,13 @@ from nba_predictor.services.schedule_repository import load_schedule
 
 def run_full_refresh(log=print) -> dict:
     summary = run_ingest(default_window_start(), default_window_end(), log=log)
+    summary.update(run_market_passes(log))
+    return summary
+
+
+def run_market_passes(log=print) -> dict:
+    """The odds-derived passes on the server's own tracking DB. A fault is reported, never raised."""
+    summary: dict = {}
     # Kalshi moneylines first: free, public, keyless. The sportsbook pass below is a paid, rate-limited feed.
     try:
         schedule = load_schedule(config.DATA_DIR / "cache" / "schedule" / "games.json")

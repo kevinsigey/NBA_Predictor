@@ -26,9 +26,16 @@ jobs:
       # the rolling features. The old rolling window trained on one game in the
       # offseason and died before writing a manifest -- see
       # docs/nba-retrain-diagnosis-2026-10.md.
-      - name: Fetch schedule/box scores, refresh hub caches, retrain
+      # Scores into a throwaway DB on the runner, published as the data-latest
+      # release asset. ESPN has answered the VPS 403 since 2 Dec 2026, so the
+      # server no longer fetches or scores: its timer runs
+      # pipeline/sync_from_ci.py, which merges these rows into the live DB with
+      # the created_at they were scored at here.
+      - name: Fetch schedule/box scores, refresh hub caches, retrain, score
+        env:
+          TRACKING_DB_PATH: ${{ runner.temp }}/ci_tracking.db
         run: |
-          python -m nba_predictor.pipeline.ingest --skip-predictions
+          python -m nba_predictor.pipeline.ingest
 
       - name: Regenerate public snapshot
         run: python -m nba_predictor.public_snapshot
@@ -46,3 +53,17 @@ jobs:
             sleep $((i * 5))
           done
           echo "push kept losing the race" >&2; exit 1
+
+      # After the push, so the sha below holds this run's models.
+      - name: Publish the scored rows for the VPS
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DB: ${{ runner.temp }}/ci_tracking.db
+        run: |
+          # The commit this run's models landed in (or main as it stood, if nothing changed): the VPS syncs
+          # files at exactly this sha, so its models match the rows scored here.
+          export SHA=$(git rev-parse HEAD)
+          python -c "import sqlite3,os;c=sqlite3.connect(os.environ['DB']);c.execute('CREATE TABLE export_meta(run_id TEXT, sha TEXT)');c.execute('INSERT INTO export_meta VALUES (?, ?)',(os.environ['GITHUB_RUN_ID'], os.environ['SHA']));c.commit()"
+          gzip -c "$DB" > "$RUNNER_TEMP/ci_tracking.db.gz"
+          gh release view data-latest >/dev/null 2>&1 || gh release create data-latest --title "Latest scored rows (CI)" --notes "Overwritten by every Refresh NBA Data run; read by pipeline/sync_from_ci.py on the VPS." --latest=false
+          gh release upload data-latest "$RUNNER_TEMP/ci_tracking.db.gz" --clobber
