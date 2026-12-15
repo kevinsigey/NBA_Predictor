@@ -88,14 +88,16 @@ function FormBadge({ result }: { result: string }) {
 export default function GameDetailModal({ gameId, onClose }: GameDetailModalProps) {
   const [detail, setDetail] = useState<GameDetail | null>(null);
   const [players, setPlayers] = useState<PlayerProp[] | null>(null);
-  // Who the availability gate removed from this game's ranking. `null` is a
-  // third state on purpose, and it is not "nobody is out": while it is loading,
-  // and after a failure, the ranking is not shown at all. A ranking whose
+  // Who the availability gate removed from this game's ranking. `undefined` is
+  // loading and `null` a failure; neither is "nobody is out", and in both the
+  // ranking is not shown. Only a failure says so out loud: saying it while the
+  // list is still on its way flashed "we could not read the availability report"
+  // on every open. A ranking whose
   // exclusions could not be read is a ranking nobody can vouch for, and the API
   // answers an unreadable feed with a 503 rather than an empty report precisely
   // so the two cases stay apart. Showing the top three of a list we cannot prove
   // is complete would be the dishonest reading, not the cautious one.
-  const [outPlayers, setOutPlayers] = useState<OutPlayer[] | null>(null);
+  const [outPlayers, setOutPlayers] = useState<OutPlayer[] | null | undefined>(undefined);
   // The players the gate flagged but did not remove: they stay in the ranking,
   // and the page says they are there.
   const [doubtfulPlayers, setDoubtfulPlayers] = useState<DoubtfulPlayer[] | null>(null);
@@ -129,7 +131,7 @@ export default function GameDetailModal({ gameId, onClose }: GameDetailModalProp
   useEffect(() => {
     setDetail(null);
     setPlayers(null);
-    setOutPlayers(null);
+    setOutPlayers(undefined);
     setError(null);
     // `cancelled`: the two fetches land independently, so a slow answer for the game the
     // visitor just left must not land on the one they opened next.
@@ -791,7 +793,7 @@ export default function GameDetailModal({ gameId, onClose }: GameDetailModalProp
             <TopCalls props={players} out={outForGame} showOut={false} />
           </section>
         )}
-        {players && players.length > 0 && !outPlayers && (
+        {players && players.length > 0 && outPlayers === null && (
           // No "0 players out", and no empty ranking: see `outPlayers` for why
           // an unreadable feed is not an empty report.
           <p data-testid="top-calls-unavailable" className="mt-4 text-sm text-pr-text-dim">

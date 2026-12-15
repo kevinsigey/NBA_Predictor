@@ -105,3 +105,14 @@ it("shows no ranking at all when the out feed cannot be read", async () => {
   await waitFor(() => expect(screen.getByTestId("top-calls-unavailable")).toBeInTheDocument());
   expect(screen.queryByTestId("picks-list")).not.toBeInTheDocument();
 });
+
+it("says nothing about the out feed while it is still loading", async () => {
+  // Loading is not a failure: the "could not read" line used to flash on every open.
+  vi.mocked(api.getGamePlayers).mockResolvedValue([
+    { player_id: "1", player_name: "Scorer", stat: "points", predicted_value: 31, actual_value: null, mae: 4.2 },
+  ]);
+  vi.mocked(api.getGameOutPlayers).mockReturnValue(new Promise(() => {}));
+  await open();
+  expect(screen.queryByTestId("top-calls-unavailable")).not.toBeInTheDocument();
+  expect(screen.queryByTestId("picks-list")).not.toBeInTheDocument();
+});
