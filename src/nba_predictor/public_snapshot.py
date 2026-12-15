@@ -397,6 +397,40 @@ def fill_prop_grading_from_api(snapshot: dict, picks_api: str) -> bool:
     return True
 
 
+#: In season, a pick history whose newest row is older than this means picks stopped being made.
+MAX_PICK_AGE_HOURS = 48
+
+
+class StalePicks(Exception):
+    """Games are being played but no new pick has been made (the Dec 2-15 2026 ESPN gap stayed green for weeks)."""
+
+
+def assert_picks_fresh(history_path: Path, schedule_path: Path, now: datetime | None = None,
+                       max_age_hours: float = MAX_PICK_AGE_HOURS) -> float | None:
+    """Raise `StalePicks` when games tip within the next max_age_hours but no pick is that recent.
+
+    Returns the newest pick's age in hours, or None out of season (no game near now).
+    """
+    now = now or datetime.now(timezone.utc)
+    window = timedelta(hours=max_age_hours)
+    try:
+        games = json.loads(Path(schedule_path).read_text())
+    except (OSError, ValueError):
+        games = []
+    tips = (_parse_ts(g.get("tip_off")) for g in games if isinstance(g, dict))
+    if not any(t is not None and now <= t <= now + window for t in tips):  # upcoming only: a break is not a stall
+        return None
+    created = [_parse_ts(c) for _, c in _read_history(Path(history_path))]
+    newest = max((c for c in created if c is not None), default=None)
+    if newest is None:
+        raise StalePicks("games are scheduled around now but the pick history is empty")
+    age = (now - newest).total_seconds() / 3600.0
+    if age > max_age_hours:
+        raise StalePicks(f"newest pick is {age:.0f}h old (limit {max_age_hours:.0f}h) while games are being "
+                         "played: pre-game predictions have stopped")
+    return age
+
+
 def fetch_and_append_picks(picks_api: str, history_path: Path, timeout: float = 30.0) -> int:
     """Fetch every pick the API has made since the last one in the history, and append them.
 
@@ -466,6 +500,13 @@ def main() -> None:
 
     if appended:
         print(f"picks history: appended {appended} new pick rows")
+
+
+def check_picks() -> None:
+    """CI step after the commit: fail (and so email) when in-season picks have gone stale."""
+    age = assert_picks_fresh(config.DATA_DIR / "picks_history.jsonl.gz",
+                             config.DATA_DIR / "cache" / "schedule" / "games.json")
+    print("picks history: off season" if age is None else f"picks history: newest pick {age:.1f}h old")
 
 
 if __name__ == "__main__":
