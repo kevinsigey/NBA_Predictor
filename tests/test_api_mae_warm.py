@@ -490,3 +490,18 @@ def test_the_stamp_parser_cache_does_not_change_an_answer():
     assert timing._parse_utc("2026-12-15T14:00:00") == a  # no offset is UTC
     assert timing._instant_or_none("not a stamp") is None
     assert timing._instant_or_none(None) is None
+
+
+def test_one_warm_reads_the_resolved_rows_once_for_both_builders(tmp_path, monkeypatch):
+    """2026-12-15: the MAE record and the interval calibrator each ran
+    `resolved_player_props` (~10 s on the live store). One warm reads it once."""
+    db = _db(tmp_path)
+    calls = _counting(monkeypatch)
+    handed = []
+    monkeypatch.setattr(
+        routes, "build_interval_calibrator",
+        lambda db_path, schedule, cold_start, resolved=None: handed.append(resolved) or object(),
+    )
+    assert routes.warm_mae_cache(db, [{"game_id": "g1"}], now=FakeClock())
+    assert len(calls) == 1, "the calibrator read the rows a second time"
+    assert handed and handed[0] and handed[0][0]["stat"] == "points"

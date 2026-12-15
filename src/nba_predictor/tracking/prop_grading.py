@@ -218,6 +218,7 @@ def build_interval_calibrator(
     db_path: Path,
     schedule: list[dict],
     cold_start: dict[str, dict] | None = None,
+    resolved: list[dict] | None = None,
 ) -> PropIntervalCalibrator:
     """The production interval calibrator over this store's counted record.
 
@@ -227,7 +228,7 @@ def build_interval_calibrator(
     its ranges from exactly the record the grading payload calibrates
     on. Callers cache the result; building it is a bulk store read.
     """
-    rows = _graded_rows(db_path, schedule, None)
+    rows = _graded_rows(db_path, schedule, None, resolved)
     return PropIntervalCalibrator.from_graded_rows(rows, cold_start)
 
 
@@ -392,6 +393,7 @@ def _graded_rows(
     db_path: Path,
     schedule: list[dict],
     bands: dict[str, float] | None,
+    resolved: list[dict] | None = None,
 ) -> list[dict]:
     """Every counted player projection in the store, graded -- the one
     population the day payload, the per-game payload and the aggregates all
@@ -402,7 +404,8 @@ def _graded_rows(
     """
     if not _props_tables_present(db_path):
         return []
-    resolved = resolved_player_props(db_path, schedule)
+    if resolved is None:  # a caller that already read them passes them in
+        resolved = resolved_player_props(db_path, schedule)
     if not resolved:
         return []
 
