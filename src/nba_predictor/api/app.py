@@ -41,9 +41,13 @@ class SPAStaticFiles(StaticFiles):
 BOOT_STAGGER_TIMEOUT = 300
 
 
-def _start_after_mae_warm(mae_warmed: threading.Event) -> None:
+def _start_after_mae_warm(mae_warmed: threading.Event, starters: tuple) -> None:
     """Start the box-history warmer and the two refreshers once the first MAE
-    warm is done (or BOOT_STAGGER_TIMEOUT has passed)."""
+    warm is done (or BOOT_STAGGER_TIMEOUT has passed).
+
+    ``starters`` is bound when the lifespan runs, not looked up when this thread
+    wakes, so a test's stubs still apply after its monkeypatch is undone."""
+    start_box_history_warmer, start_odds_refresher, start_player_props_refresher = starters
     mae_warmed.wait(timeout=BOOT_STAGGER_TIMEOUT)
     try:
         # The four-factors duels rank box scores, and the schedule repository
@@ -111,7 +115,10 @@ async def lifespan(app: FastAPI):
         logging.getLogger(__name__).exception("MAE cache warmer could not start")
         mae_warmed.set()
     threading.Thread(
-        target=_start_after_mae_warm, args=(mae_warmed,), name="boot-stagger", daemon=True
+        target=_start_after_mae_warm,
+        args=(mae_warmed, (start_box_history_warmer, start_odds_refresher, start_player_props_refresher)),
+        name="boot-stagger",
+        daemon=True,
     ).start()
     yield
 

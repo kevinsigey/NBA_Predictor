@@ -162,10 +162,10 @@ def test_the_app_starts_the_refresher(monkeypatch):
     done = threading.Event()
 
     def _fake_start(db_path, schedule_path, **kwargs):
-        done.set()
         started["db_path"] = db_path
         started["schedule_path"] = schedule_path
         started["kwargs"] = kwargs
+        done.set()
         return threading.Thread(target=lambda: None, daemon=True)
 
     monkeypatch.setattr(app_module, "start_odds_refresher", _fake_start)
