@@ -1,6 +1,6 @@
 {
-  "model_version": "v20261215071004",
-  "trained_at": "2026-12-15T07:10:04.563452+00:00",
+  "model_version": "v20261215075554",
+  "trained_at": "2026-12-15T07:55:54.488851+00:00",
   "models": [
     "points",
     "rebounds",
