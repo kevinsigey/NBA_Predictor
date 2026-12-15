@@ -111,3 +111,35 @@ def test_an_unreachable_feed_serves_a_recent_report_and_refuses_an_old_one(mock_
     os.utime(path, (two_days_ago, two_days_ago))
     with pytest.raises(requests.HTTPError):
         espn.get_injuries()
+
+
+def test_only_box_scores_and_rosters_are_unpacked_and_a_final_box_score_is_kept(tmp_path):
+    import io
+    import tarfile
+
+    from nba_predictor.pipeline.sync_from_ci import unpack_espn_cache
+
+    def tgz(files):
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode="w:gz") as tar:
+            for name, body in files.items():
+                info = tarfile.TarInfo(name)
+                info.size = len(body)
+                tar.addfile(info, io.BytesIO(body))
+        return buf.getvalue()
+
+    cache = tmp_path / "espn"
+    cache.mkdir()
+    (cache / "boxscore_1.json").write_bytes(b"server")
+    (cache / "rosters_current.json").write_bytes(b"old")
+
+    n = unpack_espn_cache(tgz({
+        "boxscore_1.json": b"ci", "player_boxscore_2.json": b"rows", "rosters_current.json": b"new",
+        "../escape.json": b"x", "injuries_current.json": b"x",
+    }), cache)
+
+    assert n == 2
+    assert (cache / "boxscore_1.json").read_bytes() == b"server"
+    assert (cache / "player_boxscore_2.json").read_bytes() == b"rows"
+    assert (cache / "rosters_current.json").read_bytes() == b"new"
+    assert not (tmp_path / "escape.json").exists() and not (cache / "injuries_current.json").exists()
