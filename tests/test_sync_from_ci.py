@@ -21,13 +21,35 @@ def test_ci_rows_land_in_the_live_db_with_their_own_created_at(tmp_path):
     store.init_db(live)
     store.insert_predictions(live, [_prediction("g0")])  # the live DB's own history survives, ids do not clash
 
-    counts = import_rows(export, live)
+    counts = import_rows(export, live, "run-1")
 
     assert counts["predictions"] == 2
+    assert import_rows(export, live, "run-1") is None  # the same run never lands twice
     with sqlite3.connect(live) as conn:
         rows = conn.execute("SELECT game_id, created_at FROM predictions ORDER BY game_id").fetchall()
     assert rows == [("g0", "2026-12-14T03:00:00+00:00"), ("g1", "2026-12-14T03:00:00+00:00"),
                     ("g2", "2026-12-14T03:00:00+00:00")]
+
+
+def test_a_recorded_outcome_is_never_rewritten_by_ci(tmp_path):
+    from nba_predictor.pipeline.sync_from_ci import import_rows
+    from nba_predictor.tracking import store
+
+    export, live = tmp_path / "ci.db", tmp_path / "live.db"
+    for db in (export, live):
+        store.init_db(db)
+    store.insert_player_outcome(live, game_id="g1", player_id="p1", stat="points", actual_value=20.0, recorded_at="t0")
+    store.insert_player_outcome(export, game_id="g1", player_id="p1", stat="points", actual_value=22.0, recorded_at="t1")
+    store.insert_player_outcome(export, game_id="g1", player_id="p2", stat="points", actual_value=9.0, recorded_at="t1")
+    warnings = []
+
+    counts = import_rows(export, live, "run-1", log=warnings.append)
+
+    assert counts["game_player_outcomes"] == 1
+    with sqlite3.connect(live) as conn:
+        assert conn.execute("SELECT player_id, actual_value FROM game_player_outcomes ORDER BY player_id").fetchall() == [
+            ("p1", 20.0), ("p2", 9.0)]
+    assert any("1 player outcome" in w for w in warnings)
 
 
 def test_the_collected_injury_log_is_served_in_get_injuries_shape_from_its_latest_snapshot():
@@ -47,6 +69,14 @@ def test_the_collected_injury_log_is_served_in_get_injuries_shape_from_its_lates
 
 def _forbidden() -> requests.HTTPError:
     return requests.HTTPError("403", response=MagicMock(status_code=403))
+
+
+def test_a_rate_limit_is_still_retried():
+    from nba_predictor.data.espn import _is_transient
+
+    assert _is_transient(requests.HTTPError("429", response=MagicMock(status_code=429)))
+    assert _is_transient(requests.ConnectionError("reset"))
+    assert not _is_transient(_forbidden())
 
 
 def test_a_403_is_not_retried(monkeypatch):

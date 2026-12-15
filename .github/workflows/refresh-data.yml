@@ -37,16 +37,6 @@ jobs:
         run: |
           python -m nba_predictor.pipeline.ingest
 
-      - name: Publish the scored rows for the VPS
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DB: ${{ runner.temp }}/ci_tracking.db
-        run: |
-          python -c "import sqlite3,os;c=sqlite3.connect(os.environ['DB']);c.execute('CREATE TABLE export_meta(run_id TEXT)');c.execute('INSERT INTO export_meta VALUES (?)',(os.environ['GITHUB_RUN_ID'],));c.commit()"
-          gzip -c "$DB" > "$RUNNER_TEMP/ci_tracking.db.gz"
-          gh release view data-latest >/dev/null 2>&1 || gh release create data-latest --title "Latest scored rows (CI)" --notes "Overwritten by every Refresh NBA Data run; read by pipeline/sync_from_ci.py on the VPS." --latest=false
-          gh release upload data-latest "$RUNNER_TEMP/ci_tracking.db.gz" --clobber
-
       - name: Regenerate public snapshot
         run: python -m nba_predictor.public_snapshot
 
@@ -63,3 +53,17 @@ jobs:
             sleep $((i * 5))
           done
           echo "push kept losing the race" >&2; exit 1
+
+      # After the push, so the sha below holds this run's models.
+      - name: Publish the scored rows for the VPS
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DB: ${{ runner.temp }}/ci_tracking.db
+        run: |
+          # The commit this run's models landed in (or main as it stood, if nothing changed): the VPS syncs
+          # files at exactly this sha, so its models match the rows scored here.
+          export SHA=$(git rev-parse HEAD)
+          python -c "import sqlite3,os;c=sqlite3.connect(os.environ['DB']);c.execute('CREATE TABLE export_meta(run_id TEXT, sha TEXT)');c.execute('INSERT INTO export_meta VALUES (?, ?)',(os.environ['GITHUB_RUN_ID'], os.environ['SHA']));c.commit()"
+          gzip -c "$DB" > "$RUNNER_TEMP/ci_tracking.db.gz"
+          gh release view data-latest >/dev/null 2>&1 || gh release create data-latest --title "Latest scored rows (CI)" --notes "Overwritten by every Refresh NBA Data run; read by pipeline/sync_from_ci.py on the VPS." --latest=false
+          gh release upload data-latest "$RUNNER_TEMP/ci_tracking.db.gz" --clobber

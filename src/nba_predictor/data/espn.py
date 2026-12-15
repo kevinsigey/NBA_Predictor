@@ -84,9 +84,10 @@ def _save_cache(endpoint: str, id_value: str, data: dict) -> None:
 
 
 def _is_transient(exc: BaseException) -> bool:
-    """A 4xx is ESPN's answer, not a blip: retrying a 403 only made every caller wait ~15s to fail."""
-    response = getattr(exc, "response", None)
-    return not (response is not None and 400 <= getattr(response, "status_code", 0) < 500)
+    """A 4xx is ESPN's answer, not a blip: retrying a 403 only made every caller wait ~15s to fail.
+    408 and 429 are the exceptions -- a timeout and a rate limit are worth riding out."""
+    status = getattr(getattr(exc, "response", None), "status_code", 0) or 0
+    return not (400 <= status < 500 and status not in (408, 429))
 
 
 @retry(stop=stop_after_attempt(5), wait=wait_exponential(multiplier=1, min=1, max=32), reraise=True,
