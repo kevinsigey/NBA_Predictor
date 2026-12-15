@@ -445,7 +445,7 @@ def _drop_mae_entries(db_path: Path) -> None:
         del _MAE_CACHE[stale]
 
 
-def _mae_record(db_path: Path, schedule: list[dict], *, now=time.monotonic) -> dict[str, dict]:
+def _mae_record(db_path: Path, schedule: list[dict], *, now=time.monotonic, resolve=None) -> dict[str, dict]:
     """The props error estimate per stat, as BOTH figures, in one pass.
 
     ``{"all": {stat: mae}, "pre_tip": {stat: mae}, "n_all": {...}, "n_pre_tip": {...}}``
@@ -462,7 +462,8 @@ def _mae_record(db_path: Path, schedule: list[dict], *, now=time.monotonic) -> d
     per-database-state cache stays worth having.
 
     ``now`` is a clock, injected so the age bound is testable without sleeping.
-    A recompute that fails propagates, and drops the entry on the way out: a
+    ``resolve`` is `_shared_resolve`'s memo, so a caller that also builds the
+    calibrator reads the rows once. A recompute that fails propagates, and drops the entry on the way out: a
     request must never be handed a value it already knows is past its bound.
     """
     key = (str(db_path), *_db_state(db_path), len(schedule))
@@ -486,7 +487,7 @@ def _mae_record(db_path: Path, schedule: list[dict], *, now=time.monotonic) -> d
         if cached is not None and now() - cached[0] < MAE_CACHE_TTL_SECONDS:
             return cached[1]
         try:
-            rows = resolved_player_props(db_path, schedule)
+            rows = resolve() if resolve is not None else resolved_player_props(db_path, schedule)
             pre_tip_rows = [r for r in rows if r["made_before_tip"]]
             result = {
                 "all": in_sample_mae_by_stat(rows),
@@ -516,7 +517,7 @@ def _mae_record(db_path: Path, schedule: list[dict], *, now=time.monotonic) -> d
 _INTERVAL_CALIBRATOR_CACHE: dict[tuple, tuple[float, object]] = {}
 
 
-def _interval_calibrator(db_path: Path, schedule: list[dict], models_dir: Path, *, now=time.monotonic):
+def _interval_calibrator(db_path: Path, schedule: list[dict], models_dir: Path, *, now=time.monotonic, resolve=None):
     """The counted record's conformal calibrator, or None when it cannot be
     built right now (the caller then serves projections without ranges)."""
     key = (str(db_path), *_db_state(db_path), len(schedule))
@@ -535,11 +536,16 @@ def _interval_calibrator(db_path: Path, schedule: list[dict], models_dir: Path, 
             return cached[1]
         try:
             calibrator = build_interval_calibrator(
-                db_path, schedule, _prop_cold_start(models_dir)
+                db_path,
+                schedule,
+                _prop_cold_start(models_dir),
+                resolve() if resolve is not None else None,
             )
         except Exception:  # noqa: BLE001 - an enhancement, never the page
             logger.exception("interval calibrator unavailable for %s", db_path)
             return None
+        if resolve is not None:  # rows read earlier, maybe at an older state: label them with it
+            key = (str(db_path), *resolve.state, len(schedule))
         for stale in [k for k in _INTERVAL_CALIBRATOR_CACHE if k[0] == str(db_path)]:
             del _INTERVAL_CALIBRATOR_CACHE[stale]
         _INTERVAL_CALIBRATOR_CACHE[key] = (now(), calibrator)
@@ -562,7 +568,28 @@ def _rows_per_stat(rows: list[dict]) -> dict[str, int]:
     return counts
 
 
-def _mae_by_stat(db_path: Path, schedule: list[dict], *, now=time.monotonic) -> dict[str, float | None]:
+def _shared_resolve(db_path: Path, schedule: list[dict]):
+    """A once-only `resolved_player_props` for one warm or one request: the MAE
+    record and the calibrator read the same rows (~10 s each on the live store),
+    so the second caller reuses the first's. Held only by the caller, so the
+    rows are freed when it returns, not kept between database states.
+
+    ``resolve.state`` is the database state taken just BEFORE the read, so a
+    builder that caches the rows under it can only label them older than they
+    are -- the same direction as a builder that reads its own rows."""
+    memo: list = []
+
+    def resolve() -> list[dict]:
+        if not memo:
+            state = _db_state(db_path)
+            memo.append(resolved_player_props(db_path, schedule))
+            resolve.state = state
+        return memo[0]
+
+    return resolve
+
+
+def _mae_by_stat(db_path: Path, schedule: list[dict], *, now=time.monotonic, resolve=None) -> dict[str, float | None]:
     """The HEADLINE in-sample MAE per stat: every counted pick, whenever made.
 
     Kept under this name and this shape because it is what `PlayerPropOut.mae`
@@ -570,7 +597,7 @@ def _mae_by_stat(db_path: Path, schedule: list[dict], *, now=time.monotonic) -> 
     population behind it -- see `_mae_record`, which is where both figures and
     their n are built.
     """
-    return _mae_record(db_path, schedule, now=now)["all"]
+    return _mae_record(db_path, schedule, now=now, resolve=resolve)["all"]
 
 
 def warm_mae_cache(db_path: Path, schedule: list[dict], *, now=time.monotonic) -> bool:
@@ -581,14 +608,15 @@ def warm_mae_cache(db_path: Path, schedule: list[dict], *, now=time.monotonic) -
     current. It logs the failure instead of swallowing it, because a warm that
     silently never succeeds is a cold path nobody is told about.
     """
+    resolve = _shared_resolve(db_path, schedule)
     try:
-        _mae_by_stat(db_path, schedule, now=now)
+        _mae_by_stat(db_path, schedule, now=now, resolve=resolve)
     except Exception as exc:  # noqa: BLE001 - reported, not raised: see docstring
         logger.error("MAE cache warm failed for %s: %s: %s", db_path, type(exc).__name__, exc)
         return False
     # The interval calibrator rides the same warm, so no request builds it either.
     # It never raises (an enhancement, never the page).
-    _interval_calibrator(db_path, schedule, get_models_dir(), now=now)
+    _interval_calibrator(db_path, schedule, get_models_dir(), now=now, resolve=resolve)
     return True
 
 
@@ -701,7 +729,8 @@ def get_game_players(
     # removes nobody -- see api/availability.py for why that asymmetry.
     out_ids = {entry["player_id"] for entry in resolve_out_players(injuries, {key[0] for key in picks})}
 
-    mae_record = _mae_record(db_path, schedule)
+    resolve = _shared_resolve(db_path, schedule)
+    mae_record = _mae_record(db_path, schedule, resolve=resolve)
     mae_by_stat = mae_record["all"]
     mae_pre_tip_by_stat = mae_record["pre_tip"]
     n_by_stat = mae_record["n_all"]
@@ -710,7 +739,7 @@ def get_game_players(
     # The projection's 80% conformal range, from the counted record's own
     # residuals on game days strictly before THIS game's day. Metadata
     # only: the projection served is the pick's own value, untouched.
-    calibrator = _interval_calibrator(db_path, schedule, models_dir)
+    calibrator = _interval_calibrator(db_path, schedule, models_dir, resolve=resolve)
 
     props = []
     for (player_id, stat), (pick, rebuilt) in picks.items():
