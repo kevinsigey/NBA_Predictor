@@ -544,6 +544,8 @@ def _interval_calibrator(db_path: Path, schedule: list[dict], models_dir: Path, 
         except Exception:  # noqa: BLE001 - an enhancement, never the page
             logger.exception("interval calibrator unavailable for %s", db_path)
             return None
+        if resolve is not None:  # rows read earlier, maybe at an older state: label them with it
+            key = (str(db_path), *resolve.state, len(schedule))
         for stale in [k for k in _INTERVAL_CALIBRATOR_CACHE if k[0] == str(db_path)]:
             del _INTERVAL_CALIBRATOR_CACHE[stale]
         _INTERVAL_CALIBRATOR_CACHE[key] = (now(), calibrator)
@@ -570,12 +572,18 @@ def _shared_resolve(db_path: Path, schedule: list[dict]):
     """A once-only `resolved_player_props` for one warm or one request: the MAE
     record and the calibrator read the same rows (~10 s each on the live store),
     so the second caller reuses the first's. Held only by the caller, so the
-    rows are freed when it returns, not kept between database states."""
+    rows are freed when it returns, not kept between database states.
+
+    ``resolve.state`` is the database state taken just BEFORE the read, so a
+    builder that caches the rows under it can only label them older than they
+    are -- the same direction as a builder that reads its own rows."""
     memo: list = []
 
     def resolve() -> list[dict]:
         if not memo:
+            state = _db_state(db_path)
             memo.append(resolved_player_props(db_path, schedule))
+            resolve.state = state
         return memo[0]
 
     return resolve

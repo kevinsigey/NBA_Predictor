@@ -505,3 +505,20 @@ def test_one_warm_reads_the_resolved_rows_once_for_both_builders(tmp_path, monke
     assert routes.warm_mae_cache(db, [{"game_id": "g1"}], now=FakeClock())
     assert len(calls) == 1, "the calibrator read the rows a second time"
     assert handed and handed[0] and handed[0][0]["stat"] == "points"
+
+
+def test_shared_rows_read_before_a_db_change_are_not_cached_under_the_new_state(tmp_path, monkeypatch):
+    """Review of #195: the rows come from the MAE build; if the database changes
+    before the calibrator keys its cache, it must not file the old rows under
+    the new state, or the next warm would hit and serve them for a TTL."""
+    db = _db(tmp_path)
+    _counting(monkeypatch)
+    monkeypatch.setattr(routes, "build_interval_calibrator", lambda *a, **k: object())
+    schedule = [{"game_id": "g1"}]
+    clock = FakeClock()
+    resolve = routes._shared_resolve(db, schedule)
+    routes._mae_record(db, schedule, now=clock, resolve=resolve)
+    db.write_bytes(b"a game resolved")  # changes between the two builders
+    routes._interval_calibrator(db, schedule, tmp_path, now=clock, resolve=resolve)
+    new_key = (str(db), *routes._db_state(db), len(schedule))
+    assert new_key not in routes._INTERVAL_CALIBRATOR_CACHE
