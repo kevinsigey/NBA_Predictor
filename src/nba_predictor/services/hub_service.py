@@ -1069,6 +1069,39 @@ def warm_track_record_cache(db_path: Path, schedule: list[dict] | None = None, *
     return True
 
 
+def track_record_summary_for_facts(
+    db_path: Path, schedule: list[dict] | None = None, today: date | None = None,
+    *, now=time.monotonic, refresh=None,
+) -> list[TrackRecordOut]:
+    """The summary for /facts, which must answer inside the explainer's 15 s.
+
+    Writes the ingest did not make (odds, Kalshi lines) move the database's
+    write marker without re-warming this cache, and a cold build is ~12 s on
+    the VPS. So when the current state is not cached but an earlier one is,
+    /facts gets the newest earlier summary -- it reads only the pre-tip counts,
+    which change when outcomes land, and the ingest re-warms on those -- and the
+    rebuild runs off the request path. With nothing cached at all it builds.
+    """
+    schedule = schedule or []
+    today = today or date.today()
+    key = (str(db_path), *_track_record_db_state(db_path), len(schedule), today.isoformat(), False)
+    entry = _TRACK_RECORD_CACHE.get(key)
+    if entry is not None and now() - entry[0] < TRACK_RECORD_CACHE_TTL_SECONDS:
+        return copy.deepcopy(entry[1])
+    earlier = [v for k, v in _TRACK_RECORD_CACHE.items() if k[0] == key[0] and k[-1] is False]
+    if not earlier:
+        return compute_track_record(db_path, schedule, today, include_picks=False, now=now)
+    (refresh or (lambda: _refresh_track_record_off_thread(db_path, schedule)))()
+    return copy.deepcopy(max(earlier, key=lambda v: v[0])[1])
+
+
+def _refresh_track_record_off_thread(db_path: Path, schedule: list[dict]) -> None:
+    # ponytail: unlocked check, so two near-simultaneous requests can start two
+    # threads; the second blocks on the lock and then finds the cache warm.
+    if not _TRACK_RECORD_LOCK.locked():
+        threading.Thread(target=warm_track_record_cache, args=(db_path, schedule), daemon=True).start()
+
+
 def _compute_track_record(
     db_path: Path, schedule: list[dict] | None = None, today: date | None = None,
     *, include_picks: bool = True,

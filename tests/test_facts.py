@@ -602,12 +602,12 @@ def test_the_record_reads_the_warmed_summary_not_every_pick(monkeypatch):
     """
     seen = {}
 
-    def fake(db_path, schedule=None, today=None, *, include_picks=True, now=None):
-        seen["include_picks"] = include_picks
+    def fake(db_path, schedule=None, today=None, *, now=None, refresh=None):
+        seen["called"] = True
         return []
 
-    monkeypatch.setattr(facts_mod.hub_service, "compute_track_record", fake)
+    monkeypatch.setattr(facts_mod.hub_service, "track_record_summary_for_facts", fake)
     monkeypatch.setattr(facts_mod, "_schedule", lambda: [])
     facts_mod._track_record()
 
-    assert seen == {"include_picks": False}
+    assert seen == {"called": True}

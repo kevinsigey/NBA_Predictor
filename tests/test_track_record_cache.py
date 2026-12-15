@@ -126,3 +126,26 @@ def test_the_warm_fills_the_summary_and_never_raises(db, calls, monkeypatch):
     monkeypatch.setattr(hub_service, "_compute_track_record", boom)
     hub_service.clear_track_record_cache()
     assert hub_service.warm_track_record_cache(db, [], now=Clock()) is False
+
+
+def test_facts_gets_the_last_summary_after_a_write_and_the_rebuild_goes_off_thread(db, calls):
+    """/facts needs only the pre-tip counts, so a write it did not cause (odds,
+    Kalshi lines) must not make one explainer request pay the ~12 s build: on
+    2026-12-15 that was a 19 s /facts, past the explainer's 15 s timeout."""
+    clock = Clock()
+    hub_service.compute_track_record(db, [], TODAY, include_picks=False, now=clock)
+    db.write_bytes(b"v2, a write")
+    refreshed = []
+
+    rows = hub_service.track_record_summary_for_facts(db, [], TODAY, now=clock,
+                                                      refresh=lambda: refreshed.append(1))
+
+    assert rows[0].total_predictions == 1  # the summary built before the write
+    assert calls == [False]                # no build on the request path
+    assert refreshed == [1]                # the rebuild was handed off
+
+
+def test_facts_builds_the_summary_itself_when_none_was_ever_built(db, calls):
+    rows = hub_service.track_record_summary_for_facts(db, [], TODAY, now=Clock(),
+                                                      refresh=lambda: pytest.fail("nothing to refresh"))
+    assert calls == [False] and rows[0].total_predictions == 1

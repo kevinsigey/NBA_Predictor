@@ -651,8 +651,8 @@ def _track_record() -> dict | None:
     (its block is labelled "Picks made before tip-off") and nothing else may.
     See services/hub_service.compute_track_record for which picks count.
     """
-    # include_picks=False: the warmed summary; facts never reads per-pick rows.
-    for row in hub_service.compute_track_record(_db_path(), _schedule(), include_picks=False):
+    # The summary, never stalled on a rebuild: see track_record_summary_for_facts.
+    for row in hub_service.track_record_summary_for_facts(_db_path(), _schedule()):
         if getattr(row, "market", None) == "game_outcome":
             return row.model_dump() if hasattr(row, "model_dump") else dict(row)
     return None
