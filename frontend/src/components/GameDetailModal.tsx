@@ -131,12 +131,14 @@ export default function GameDetailModal({ gameId, onClose }: GameDetailModalProp
     setPlayers(null);
     setOutPlayers(null);
     setError(null);
-    Promise.all([api.getGameDetail(gameId), api.getGamePlayers(gameId)])
-      .then(([detailResult, playersResult]) => {
-        setDetail(detailResult);
-        setPlayers(playersResult);
-      })
+    api.getGameDetail(gameId)
+      .then(setDetail)
       .catch(() => setError("We couldn't load this game. Check your connection and try again."));
+    // The props ranking fails on its own: the route refuses (503) when it cannot check
+    // availability, and that is a reason to leave the ranking out, not the whole game.
+    api.getGamePlayers(gameId)
+      .then(setPlayers)
+      .catch(() => setPlayers([]));
   }, [gameId, reloadKey]);
 
   // The signal rows (spec §4). Its own fetch, allowed to fail on its own, and
