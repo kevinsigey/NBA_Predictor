@@ -26,6 +26,7 @@ from pathlib import Path
 
 from nba_predictor.tracking import store
 from nba_predictor.tracking.timing import (
+    _sort_key,
     earliest_recorded,
     earliest_recorded_outcome,
     latest_by_instant,
@@ -131,15 +132,29 @@ def resolved_player_props(db_path: Path, schedule: list[dict]) -> list[dict]:
                 outcomes_by_game.setdefault(row["game_id"], []).append(row)
         for game_id, outcome_rows in outcomes_by_game.items():
             actuals_by_game[game_id] = _earliest_outcome(outcome_rows)
+        # Streamed, keeping only the running earliest row per (game, player, stat):
+        # every rerun is a row (1.49M on the live DB, 2026-12-15) and holding them
+        # all to dedupe afterwards cost ~600 MB of a 900 MB container. Same winner
+        # as `earliest_recorded` over the full list: same sort key, and a tie keeps
+        # the row met first in this same `ORDER BY created_at` scan.
+        best: dict[tuple, tuple] = {}
+        seen = 0
         ids = list(actuals_by_game)
         for i in range(0, len(ids), _IN_CHUNK):
             chunk = ids[i : i + _IN_CHUNK]
             marks = ",".join("?" * len(chunk))
             for row in conn.execute(
-                f"SELECT * FROM player_prediction_snapshots WHERE game_id IN ({marks}) ORDER BY created_at",
+                "SELECT game_id, player_id, stat, predicted_value, created_at FROM player_prediction_snapshots "
+                f"WHERE game_id IN ({marks}) ORDER BY created_at",
                 chunk,
             ):
-                rows_by_game.setdefault(row["game_id"], []).append(row)
+                key = (row["game_id"], row["player_id"], row["stat"])
+                rank = (_sort_key(row), seen)
+                seen += 1
+                if key not in best or rank < best[key][0]:
+                    best[key] = (rank, row)
+        for rank, row in sorted(best.values(), key=lambda kept: kept[0]):
+            rows_by_game.setdefault(row["game_id"], []).append(row)
 
     resolved = []
     for game in schedule:  # schedule order, exactly as before

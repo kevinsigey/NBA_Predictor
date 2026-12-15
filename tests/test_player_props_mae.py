@@ -242,3 +242,43 @@ def test_resolving_a_full_season_does_not_open_a_connection_per_scheduled_game(t
     monkeypatch.setattr(store, "get_connection", _counting)
     tp.resolved_player_props(db, schedule)
     assert len(opened) <= 4, f"{len(opened)} connections opened for a {len(schedule)}-game schedule"
+
+
+def test_streaming_dedupe_keeps_the_same_rows_in_the_same_order_as_the_full_list(tmp_path):
+    """2026-12-15: the snapshots are streamed and only the running earliest per key
+    is held (1.49M rerun rows cost ~600 MB). The winner and the order must match
+    `earliest_recorded` over the full list, including where string order and
+    instant order disagree, instant ties, and unparseable stamps."""
+    import sqlite3
+    from nba_predictor.tracking import store
+    from nba_predictor.tracking.player_props import resolved_player_props
+    from nba_predictor.tracking.timing import earliest_recorded, made_before_tip
+    db = tmp_path / "tracking.db"
+    store.init_db(db)
+    stamps = {
+        ("G", "p1"): [("2026-10-01T10:00:00Z", 1.0), ("2026-10-01T12:00:00+05:00", 2.0)],  # 07:00Z wins
+        ("G", "p2"): [("2026-10-01T10:00:00Z", 3.0), ("2026-10-01T10:00:00+00:00", 4.0)],  # tie: first in created_at text order ("+" < "Z")
+        ("G", "p3"): [("not a time", 5.0), ("2026-10-01T11:00:00Z", 6.0)],  # unparseable sorts last
+        ("H", "p1"): [("garbage", 7.0), ("also garbage", 8.0)],  # only unparseable: first in text order
+    }
+    for (gid, pid), rows in stamps.items():
+        for created_at, value in rows:
+            store.insert_player_prediction(db, game_id=gid, player_id=pid, stat="points",
+                                           predicted_value=value, created_at=created_at)
+        store.insert_player_outcome(db, game_id=gid, player_id=pid, stat="points", actual_value=10.0,
+                                    recorded_at="2026-10-02T09:00:00Z")
+    schedule = [{"game_id": g, "game_date": "2026-10-02", "tip_off": "2026-10-02T00:00:00Z"} for g in "GH"]
+
+    conn = sqlite3.connect(db)
+    conn.row_factory = sqlite3.Row
+    expected = []
+    for game in schedule:
+        rows = list(conn.execute("SELECT * FROM player_prediction_snapshots WHERE game_id = ? ORDER BY created_at",
+                                 (game["game_id"],)))
+        for pick in earliest_recorded(rows):
+            expected.append((game["game_id"], pick["player_id"], pick["predicted_value"],
+                             made_before_tip(pick["created_at"], game)))
+    got = [(r["game_id"], r["player_id"], r["predicted_value"], r["made_before_tip"])
+           for r in resolved_player_props(db, schedule)]
+    assert got == expected
+    assert {(g, p): v for g, p, v, _ in got} == {("G", "p1"): 2.0, ("G", "p2"): 4.0, ("G", "p3"): 6.0, ("H", "p1"): 8.0}
