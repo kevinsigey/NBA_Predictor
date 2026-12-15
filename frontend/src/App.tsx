@@ -5,7 +5,6 @@ import { SITES } from "./lib/sites";
 import GamesPage from "./pages/GamesPage";
 import DataHubPage from "./pages/DataHubPage";
 import ModelSummaryPage from "./pages/ModelSummaryPage";
-import CalibrationPage from "./pages/CalibrationPage";
 
 declare global {
   interface Window {
@@ -44,7 +43,6 @@ const TABS = [
   { id: "/hub", label: "Teams" },
   { id: "/players", label: "Players" },
   { id: "/track-record", label: "Track record" },
-  { id: "/calibration-report", label: "Calibration" },
   { id: "/model", label: "Model" },
 ];
 
@@ -80,7 +78,9 @@ export default function App() {
         <Route path="/standings" element={<Navigate to="/hub" replace />} />
         <Route path="/power-rankings" element={<Navigate to="/hub?sort=power" replace />} />
         <Route path="/model" element={<ModelSummaryPage />} />
-        <Route path="/calibration-report" element={<CalibrationPage />} />
+        {/* The calibration table repeated the track record's "Does 70% mean 70%?"
+            chart, so the old link lands there. */}
+        <Route path="/calibration-report" element={<Navigate to="/track-record" replace />} />
       </Routes>
     </AppFrame>
     </>
