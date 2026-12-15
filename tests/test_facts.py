@@ -589,3 +589,25 @@ def test_upcoming_game_uses_the_newest_read_by_instant_not_by_text(api, monkeypa
     ])
     body = api.get(f"/facts/{GAME_ID}").json()
     assert body["pick"]["prob"] == pytest.approx(0.66)
+
+
+def test_the_record_reads_the_warmed_summary_not_every_pick(monkeypatch):
+    """/facts asks for the track record without per-pick rows.
+
+    That is the shape the boot/refresh warmer keeps cached. Asking for the
+    per-pick version instead missed that cache and rebuilt and deep-copied
+    ~14 MB of rows on every call: 5-23 s on the VPS, past the explainer's
+    15 s timeout, so NBA summaries failed. The aggregates (pre_tip included)
+    are identical in both shapes.
+    """
+    seen = {}
+
+    def fake(db_path, schedule=None, today=None, *, include_picks=True, now=None):
+        seen["include_picks"] = include_picks
+        return []
+
+    monkeypatch.setattr(facts_mod.hub_service, "compute_track_record", fake)
+    monkeypatch.setattr(facts_mod, "_schedule", lambda: [])
+    facts_mod._track_record()
+
+    assert seen == {"include_picks": False}
