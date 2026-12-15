@@ -621,8 +621,12 @@ def start_mae_warmer(
     clock=time.monotonic,
     sleep=time.sleep,
     should_stop=None,
+    warmed: threading.Event | None = None,
 ) -> threading.Thread:
     """Warm the MAE cache now, then re-warm it whenever the database changes.
+
+    ``warmed`` is set after the first pass, success or not, so the lifespan can
+    hold the other boot warmers until the one a visitor waits on is done.
 
     A daemon thread, started from the app's lifespan: serving begins whether or not
     the warm finishes, and a warm that hangs cannot hold shutdown either. ``clock``,
@@ -640,8 +644,12 @@ def start_mae_warmer(
         while should_stop is None or not should_stop():
             state = _db_state(db_path)
             if state != last_state:
-                schedule = load_schedule(schedule_path)
-                warm_mae_cache(db_path, schedule, now=clock)
+                try:
+                    schedule = load_schedule(schedule_path)
+                    warm_mae_cache(db_path, schedule, now=clock)
+                finally:
+                    if warmed is not None:
+                        warmed.set()
                 last_state = state
             sleep(MAE_WARM_POLL_SECONDS)
 

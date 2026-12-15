@@ -1,4 +1,5 @@
 import logging
+import threading
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -37,6 +38,42 @@ class SPAStaticFiles(StaticFiles):
             raise
 
 
+BOOT_STAGGER_TIMEOUT = 300
+
+
+def _start_after_mae_warm(mae_warmed: threading.Event, starters: tuple) -> None:
+    """Start the box-history warmer and the two refreshers once the first MAE
+    warm is done (or BOOT_STAGGER_TIMEOUT has passed).
+
+    ``starters`` is bound when the lifespan runs, not looked up when this thread
+    wakes, so a test's stubs still apply after its monkeypatch is undone."""
+    start_box_history_warmer, start_odds_refresher, start_player_props_refresher = starters
+    mae_warmed.wait(timeout=BOOT_STAGGER_TIMEOUT)
+    try:
+        # The four-factors duels rank box scores, and the schedule repository
+        # keeps only scores -- so the box fields have to be re-read. A daemon
+        # thread does that off the request path: without it the first visitor to
+        # a game page pays for a window of ESPN calls, and a long-lived process
+        # would rank duels off whatever it happened to build first.
+        start_box_history_warmer(get_schedule_path())
+    except Exception:  # noqa: BLE001 - a warm that cannot start must not stop the app
+        logging.getLogger(__name__).exception("box-history warmer could not start")
+    try:
+        margin_std, total_std = _market_stds_from_manifest(get_models_dir())
+        start_odds_refresher(
+            config.TRACKING_DB_PATH,
+            get_schedule_path(),
+            margin_std=margin_std,
+            total_std=total_std,
+        )
+    except Exception:  # noqa: BLE001 - odds that cannot refresh must not stop the app
+        logging.getLogger(__name__).exception("odds refresher could not start")
+    try:
+        start_player_props_refresher(config.TRACKING_DB_PATH, get_schedule_path(), get_models_dir())
+    except Exception:  # noqa: BLE001 - a refresher that cannot start must not stop the app
+        logging.getLogger(__name__).exception("player-props refresher could not start")
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Warm the player-props MAE cache off the startup path, and keep the odds
@@ -68,33 +105,21 @@ async def lifespan(app: FastAPI):
         warm_player_props_cache(config.TRACKING_DB_PATH)
     except Exception:  # noqa: BLE001 - a warm that cannot start must not stop the app
         logging.getLogger(__name__).exception("player-props aggregate warm could not start")
+    # Staggered: on 2 vCPUs and one GIL the other warmers slowed the MAE warm,
+    # which is the one a game popup waits on after a deploy. They start once it
+    # has finished, or after BOOT_STAGGER_TIMEOUT if it hangs.
+    mae_warmed = threading.Event()
     try:
-        start_mae_warmer(config.TRACKING_DB_PATH, get_schedule_path())
+        start_mae_warmer(config.TRACKING_DB_PATH, get_schedule_path(), warmed=mae_warmed)
     except Exception:  # noqa: BLE001 - a warm that cannot start must not stop the app
         logging.getLogger(__name__).exception("MAE cache warmer could not start")
-    try:
-        # The four-factors duels rank box scores, and the schedule repository
-        # keeps only scores -- so the box fields have to be re-read. A daemon
-        # thread does that off the request path: without it the first visitor to
-        # a game page pays for a window of ESPN calls, and a long-lived process
-        # would rank duels off whatever it happened to build first.
-        start_box_history_warmer(get_schedule_path())
-    except Exception:  # noqa: BLE001 - a warm that cannot start must not stop the app
-        logging.getLogger(__name__).exception("box-history warmer could not start")
-    try:
-        margin_std, total_std = _market_stds_from_manifest(get_models_dir())
-        start_odds_refresher(
-            config.TRACKING_DB_PATH,
-            get_schedule_path(),
-            margin_std=margin_std,
-            total_std=total_std,
-        )
-    except Exception:  # noqa: BLE001 - odds that cannot refresh must not stop the app
-        logging.getLogger(__name__).exception("odds refresher could not start")
-    try:
-        start_player_props_refresher(config.TRACKING_DB_PATH, get_schedule_path(), get_models_dir())
-    except Exception:  # noqa: BLE001 - a refresher that cannot start must not stop the app
-        logging.getLogger(__name__).exception("player-props refresher could not start")
+        mae_warmed.set()
+    threading.Thread(
+        target=_start_after_mae_warm,
+        args=(mae_warmed, (start_box_history_warmer, start_odds_refresher, start_player_props_refresher)),
+        name="boot-stagger",
+        daemon=True,
+    ).start()
     yield
 
 

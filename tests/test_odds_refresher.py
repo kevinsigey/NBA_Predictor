@@ -159,21 +159,24 @@ def test_the_app_starts_the_refresher(monkeypatch):
     from nba_predictor.api import app as app_module
 
     started = {}
+    done = threading.Event()
 
     def _fake_start(db_path, schedule_path, **kwargs):
         started["db_path"] = db_path
         started["schedule_path"] = schedule_path
         started["kwargs"] = kwargs
+        done.set()
         return threading.Thread(target=lambda: None, daemon=True)
 
     monkeypatch.setattr(app_module, "start_odds_refresher", _fake_start)
-    monkeypatch.setattr(app_module, "start_mae_warmer", lambda *a, **k: None)
+    monkeypatch.setattr(app_module, "start_mae_warmer", lambda *a, warmed=None, **k: warmed.set())
 
     async def _enter():
         async with app_module.lifespan(object()):
             pass
 
     asyncio.run(_enter())
+    done.wait(timeout=10)  # started off the staggered boot thread
 
     assert started, "the lifespan did not start the odds refresher"
     assert started["kwargs"]["margin_std"] > 0
