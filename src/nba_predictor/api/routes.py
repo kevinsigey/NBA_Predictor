@@ -426,8 +426,9 @@ def _recent_entry(cache: dict, db_path: Path, now) -> tuple | None:
     within a poll of the change, and two of them at once (warm + request, or two
     requests) were OOM-killing the 900 MB container (2026-12-15). One more
     resolved game barely moves a per-stat MAE; the age bound still holds. Only
-    while a rebuild is running: otherwise the caller rebuilds, so a warm is never
-    answered with the number it was asked to replace."""
+    while a rebuild is running: otherwise the caller rebuilds. A warm that lands
+    while a request is mid-build gets the previous entry too; the first request
+    after that build then rebuilds, still one at a time."""
     entries = [v for k, v in cache.items() if k[0] == str(db_path)]
     if not entries:
         return None
