@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T04:16:22.313545+00:00",
+  "generated_at": "2026-12-17T12:14:10.409528+00:00",
   "schedule": [
     {
       "game_id": "401812480",
@@ -29000,18 +29000,4549 @@
     "counting": "Graded from the recorded predictions in the tracking store: the earliest recorded projection per player and stat, the same pick the track record counts. A row is labelled made before tip-off only where its own timestamp proves it; rows that cannot prove it are graded and labelled, not dropped.",
     "confidence_basis": "Most confident ranks the day's projections by how far the model moved from the player's own rolling average -- the mean of his previous 10 recorded games. It is the model's biggest departures from baseline, not a probability, and it is ranked only over rows whose baseline the stored record can prove.",
     "grade_basis": "Grades measure the miss against the props model's own holdout error for that stat (MAE): On the number is within half the error, Close within the error, Off within twice it, Way off beyond that. The delta is actual minus projected: positive means the player beat the projection.",
-    "latest_day": null,
-    "most_confident": [],
-    "biggest_surprises": [],
-    "n_with_baseline": 0,
+    "latest_day": {
+      "date": "2026-12-15",
+      "n_graded": 168,
+      "n_pre_tip": 168,
+      "games": [
+        {
+          "game_id": "401910115",
+          "game_date": "2026-12-15",
+          "home_team": "CLE",
+          "away_team": "SAS",
+          "rows": [
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5061568",
+              "player_name": "Carter Bryant",
+              "stat": "points",
+              "predicted": 6.6,
+              "actual": 5.0,
+              "delta": -1.6,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 4.5,
+              "departure": 2.1,
+              "interval_low": 0.2,
+              "interval_high": 13.0,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5061568",
+              "player_name": "Carter Bryant",
+              "stat": "rebounds",
+              "predicted": 4.4,
+              "actual": 3.0,
+              "delta": -1.4,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 2.1,
+              "departure": 2.3,
+              "interval_low": 1.0,
+              "interval_high": 7.8,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5061568",
+              "player_name": "Carter Bryant",
+              "stat": "assists",
+              "predicted": 1.5,
+              "actual": 3.0,
+              "delta": 1.5,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 0.9,
+              "departure": 0.6,
+              "interval_low": 0.0,
+              "interval_high": 3.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5061568",
+              "player_name": "Carter Bryant",
+              "stat": "threes",
+              "predicted": 1.2,
+              "actual": 1.0,
+              "delta": -0.2,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.0,
+              "departure": 0.2,
+              "interval_low": 0.0,
+              "interval_high": 2.7,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4395630",
+              "player_name": "Devin Vassell",
+              "stat": "points",
+              "predicted": 13.3,
+              "actual": 16.0,
+              "delta": 2.7,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 11.3,
+              "departure": 2.0,
+              "interval_low": 4.9,
+              "interval_high": 21.7,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4395630",
+              "player_name": "Devin Vassell",
+              "stat": "rebounds",
+              "predicted": 3.9,
+              "actual": 2.0,
+              "delta": -1.9,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 4.0,
+              "departure": -0.1,
+              "interval_low": 0.9,
+              "interval_high": 6.9,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4395630",
+              "player_name": "Devin Vassell",
+              "stat": "assists",
+              "predicted": 3.3,
+              "actual": 0.0,
+              "delta": -3.3,
+              "grade": "Way off",
+              "made_before_tip": true,
+              "baseline": 2.6,
+              "departure": 0.7,
+              "interval_low": 1.0,
+              "interval_high": 5.6,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4395630",
+              "player_name": "Devin Vassell",
+              "stat": "threes",
+              "predicted": 2.4,
+              "actual": 2.0,
+              "delta": -0.4,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.7,
+              "departure": 0.7,
+              "interval_low": 0.5,
+              "interval_high": 4.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "3908809",
+              "player_name": "Donovan Mitchell",
+              "stat": "points",
+              "predicted": 26.6,
+              "actual": 23.0,
+              "delta": -3.6,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 27.7,
+              "departure": -1.1,
+              "interval_low": 16.6,
+              "interval_high": 36.6,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "3908809",
+              "player_name": "Donovan Mitchell",
+              "stat": "rebounds",
+              "predicted": 4.4,
+              "actual": 6.0,
+              "delta": 1.6,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 4.4,
+              "departure": -0.0,
+              "interval_low": 1.0,
+              "interval_high": 7.8,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "3908809",
+              "player_name": "Donovan Mitchell",
+              "stat": "assists",
+              "predicted": 4.9,
+              "actual": 7.0,
+              "delta": 2.1,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 4.9,
+              "departure": 0.0,
+              "interval_low": 1.7,
+              "interval_high": 8.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "3908809",
+              "player_name": "Donovan Mitchell",
+              "stat": "threes",
+              "predicted": 2.4,
+              "actual": 2.0,
+              "delta": -0.4,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 3.1,
+              "departure": -0.7,
+              "interval_low": 0.5,
+              "interval_high": 4.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4432158",
+              "player_name": "Evan Mobley",
+              "stat": "points",
+              "predicted": 16.7,
+              "actual": 12.0,
+              "delta": -4.7,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 15.0,
+              "departure": 1.7,
+              "interval_low": 7.6,
+              "interval_high": 25.8,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4432158",
+              "player_name": "Evan Mobley",
+              "stat": "rebounds",
+              "predicted": 7.7,
+              "actual": 8.0,
+              "delta": 0.3,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 6.4,
+              "departure": 1.3,
+              "interval_low": 3.2,
+              "interval_high": 12.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4432158",
+              "player_name": "Evan Mobley",
+              "stat": "assists",
+              "predicted": 3.5,
+              "actual": 4.0,
+              "delta": 0.5,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 3.7,
+              "departure": -0.2,
+              "interval_low": 0.6,
+              "interval_high": 6.4,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4432158",
+              "player_name": "Evan Mobley",
+              "stat": "threes",
+              "predicted": 1.6,
+              "actual": 2.0,
+              "delta": 0.4,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.2,
+              "departure": 0.4,
+              "interval_low": 0.0,
+              "interval_high": 3.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "6578",
+              "player_name": "Harrison Barnes",
+              "stat": "points",
+              "predicted": 5.5,
+              "actual": 4.0,
+              "delta": -1.5,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 4.7,
+              "departure": 0.8,
+              "interval_low": 0.0,
+              "interval_high": 11.7,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "6578",
+              "player_name": "Harrison Barnes",
+              "stat": "rebounds",
+              "predicted": 2.3,
+              "actual": 2.0,
+              "delta": -0.3,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.7,
+              "departure": 0.6,
+              "interval_low": 0.0,
+              "interval_high": 4.7,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "6578",
+              "player_name": "Harrison Barnes",
+              "stat": "assists",
+              "predicted": 1.5,
+              "actual": 1.0,
+              "delta": -0.5,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.1,
+              "departure": 0.4,
+              "interval_low": 0.0,
+              "interval_high": 3.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "6578",
+              "player_name": "Harrison Barnes",
+              "stat": "threes",
+              "predicted": 0.8,
+              "actual": 1.0,
+              "delta": 0.2,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 0.9,
+              "departure": -0.1,
+              "interval_low": 0.0,
+              "interval_high": 2.0,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5107968",
+              "player_name": "Ja'Kobi Gillespie",
+              "stat": "points",
+              "predicted": 6.1,
+              "actual": 0.0,
+              "delta": -6.1,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 7.7,
+              "departure": -1.5,
+              "interval_low": 0.0,
+              "interval_high": 12.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5107968",
+              "player_name": "Ja'Kobi Gillespie",
+              "stat": "rebounds",
+              "predicted": 1.7,
+              "actual": 1.0,
+              "delta": -0.7,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 0.8,
+              "departure": 0.8,
+              "interval_low": 0.0,
+              "interval_high": 4.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5107968",
+              "player_name": "Ja'Kobi Gillespie",
+              "stat": "assists",
+              "predicted": 1.4,
+              "actual": 2.0,
+              "delta": 0.6,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.2,
+              "departure": 0.3,
+              "interval_low": 0.0,
+              "interval_high": 3.0,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5107968",
+              "player_name": "Ja'Kobi Gillespie",
+              "stat": "threes",
+              "predicted": 1.3,
+              "actual": 0.0,
+              "delta": -1.3,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 2.0,
+              "departure": -0.7,
+              "interval_low": 0.0,
+              "interval_high": 2.8,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "3992",
+              "player_name": "James Harden",
+              "stat": "points",
+              "predicted": 20.6,
+              "actual": 24.0,
+              "delta": 3.4,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 16.5,
+              "departure": 4.1,
+              "interval_low": 10.6,
+              "interval_high": 30.6,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "3992",
+              "player_name": "James Harden",
+              "stat": "rebounds",
+              "predicted": 4.5,
+              "actual": 5.0,
+              "delta": 0.5,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 4.6,
+              "departure": -0.1,
+              "interval_low": 1.1,
+              "interval_high": 7.9,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "3992",
+              "player_name": "James Harden",
+              "stat": "assists",
+              "predicted": 7.0,
+              "actual": 9.0,
+              "delta": 2.0,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 6.3,
+              "departure": 0.7,
+              "interval_low": 3.8,
+              "interval_high": 10.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "3992",
+              "player_name": "James Harden",
+              "stat": "threes",
+              "predicted": 2.8,
+              "actual": 3.0,
+              "delta": 0.2,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 2.6,
+              "departure": 0.2,
+              "interval_low": 0.9,
+              "interval_high": 4.7,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4066328",
+              "player_name": "Jarrett Allen",
+              "stat": "points",
+              "predicted": 11.2,
+              "actual": 15.0,
+              "delta": 3.8,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 11.4,
+              "departure": -0.2,
+              "interval_low": 2.8,
+              "interval_high": 19.6,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4066328",
+              "player_name": "Jarrett Allen",
+              "stat": "rebounds",
+              "predicted": 8.0,
+              "actual": 12.0,
+              "delta": 4.0,
+              "grade": "Way off",
+              "made_before_tip": true,
+              "baseline": 7.7,
+              "departure": 0.3,
+              "interval_low": 3.5,
+              "interval_high": 12.5,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4066328",
+              "player_name": "Jarrett Allen",
+              "stat": "assists",
+              "predicted": 1.8,
+              "actual": 2.0,
+              "delta": 0.2,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.8,
+              "departure": -0.0,
+              "interval_low": 0.0,
+              "interval_high": 3.9,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4066328",
+              "player_name": "Jarrett Allen",
+              "stat": "threes",
+              "predicted": -0.0,
+              "actual": 0.0,
+              "delta": 0.0,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 0.1,
+              "departure": -0.1,
+              "interval_low": 0.0,
+              "interval_high": 0.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4683747",
+              "player_name": "Jaylon Tyson",
+              "stat": "points",
+              "predicted": 8.2,
+              "actual": 0.0,
+              "delta": -8.2,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 9.8,
+              "departure": -1.6,
+              "interval_low": 1.0,
+              "interval_high": 15.4,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4683747",
+              "player_name": "Jaylon Tyson",
+              "stat": "rebounds",
+              "predicted": 3.7,
+              "actual": 0.0,
+              "delta": -3.7,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 3.1,
+              "departure": 0.6,
+              "interval_low": 0.9,
+              "interval_high": 6.5,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4683747",
+              "player_name": "Jaylon Tyson",
+              "stat": "assists",
+              "predicted": 2.2,
+              "actual": 0.0,
+              "delta": -2.2,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 2.3,
+              "departure": -0.1,
+              "interval_low": 0.1,
+              "interval_high": 4.3,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4683747",
+              "player_name": "Jaylon Tyson",
+              "stat": "threes",
+              "predicted": 1.4,
+              "actual": 0.0,
+              "delta": -1.4,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 1.6,
+              "departure": -0.2,
+              "interval_low": 0.0,
+              "interval_high": 2.9,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "3134916",
+              "player_name": "Jordan McLaughlin",
+              "stat": "points",
+              "predicted": 2.5,
+              "actual": 5.0,
+              "delta": 2.5,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 3.6,
+              "departure": -1.1,
+              "interval_low": 0.0,
+              "interval_high": 7.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "3134916",
+              "player_name": "Jordan McLaughlin",
+              "stat": "rebounds",
+              "predicted": 1.4,
+              "actual": 1.0,
+              "delta": -0.4,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.8,
+              "departure": -0.4,
+              "interval_low": 0.0,
+              "interval_high": 3.5,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "3134916",
+              "player_name": "Jordan McLaughlin",
+              "stat": "assists",
+              "predicted": 1.3,
+              "actual": 4.0,
+              "delta": 2.7,
+              "grade": "Way off",
+              "made_before_tip": true,
+              "baseline": 1.3,
+              "departure": -0.0,
+              "interval_low": 0.0,
+              "interval_high": 2.9,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "3134916",
+              "player_name": "Jordan McLaughlin",
+              "stat": "threes",
+              "predicted": 0.3,
+              "actual": 1.0,
+              "delta": 0.7,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 0.5,
+              "departure": -0.2,
+              "interval_low": 0.0,
+              "interval_high": 1.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4592479",
+              "player_name": "Julian Champagnie",
+              "stat": "points",
+              "predicted": 10.7,
+              "actual": 6.0,
+              "delta": -4.7,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 8.3,
+              "departure": 2.4,
+              "interval_low": 2.3,
+              "interval_high": 19.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4592479",
+              "player_name": "Julian Champagnie",
+              "stat": "rebounds",
+              "predicted": 5.0,
+              "actual": 4.0,
+              "delta": -1.0,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 4.9,
+              "departure": 0.1,
+              "interval_low": 1.6,
+              "interval_high": 8.4,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4592479",
+              "player_name": "Julian Champagnie",
+              "stat": "assists",
+              "predicted": 2.0,
+              "actual": 2.0,
+              "delta": 0.0,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.5,
+              "departure": 0.5,
+              "interval_low": 0.0,
+              "interval_high": 4.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4592479",
+              "player_name": "Julian Champagnie",
+              "stat": "threes",
+              "predicted": 2.0,
+              "actual": 1.0,
+              "delta": -1.0,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 2.1,
+              "departure": -0.1,
+              "interval_low": 0.3,
+              "interval_high": 3.7,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5041951",
+              "player_name": "Meleek Thomas",
+              "stat": "points",
+              "predicted": 10.1,
+              "actual": 13.0,
+              "delta": 2.9,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 12.4,
+              "departure": -2.3,
+              "interval_low": 1.9,
+              "interval_high": 18.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5041951",
+              "player_name": "Meleek Thomas",
+              "stat": "rebounds",
+              "predicted": 2.7,
+              "actual": 2.0,
+              "delta": -0.7,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 2.8,
+              "departure": -0.1,
+              "interval_low": 0.2,
+              "interval_high": 5.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5041951",
+              "player_name": "Meleek Thomas",
+              "stat": "assists",
+              "predicted": 2.1,
+              "actual": 1.0,
+              "delta": -1.1,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 1.9,
+              "departure": 0.2,
+              "interval_low": 0.0,
+              "interval_high": 4.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5041951",
+              "player_name": "Meleek Thomas",
+              "stat": "threes",
+              "predicted": 1.7,
+              "actual": 2.0,
+              "delta": 0.3,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 2.4,
+              "departure": -0.7,
+              "interval_low": 0.1,
+              "interval_high": 3.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4702134",
+              "player_name": "Norchad Omier",
+              "stat": "points",
+              "predicted": 3.5,
+              "actual": 4.0,
+              "delta": 0.5,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 3.1,
+              "departure": 0.4,
+              "interval_low": 0.0,
+              "interval_high": 9.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4702134",
+              "player_name": "Norchad Omier",
+              "stat": "rebounds",
+              "predicted": 4.0,
+              "actual": 5.0,
+              "delta": 1.0,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 5.1,
+              "departure": -1.1,
+              "interval_low": 1.0,
+              "interval_high": 7.0,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4702134",
+              "player_name": "Norchad Omier",
+              "stat": "assists",
+              "predicted": 1.1,
+              "actual": 0.0,
+              "delta": -1.1,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 1.4,
+              "departure": -0.3,
+              "interval_low": 0.0,
+              "interval_high": 2.4,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4702134",
+              "player_name": "Norchad Omier",
+              "stat": "threes",
+              "predicted": 0.2,
+              "actual": 0.0,
+              "delta": -0.2,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 0.2,
+              "departure": -0.0,
+              "interval_low": 0.0,
+              "interval_high": 1.0,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4576087",
+              "player_name": "Peyton Watson",
+              "stat": "points",
+              "predicted": 12.4,
+              "actual": 10.0,
+              "delta": -2.4,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 8.1,
+              "departure": 4.3,
+              "interval_low": 4.0,
+              "interval_high": 20.8,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4576087",
+              "player_name": "Peyton Watson",
+              "stat": "rebounds",
+              "predicted": 4.3,
+              "actual": 2.0,
+              "delta": -2.3,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 4.4,
+              "departure": -0.1,
+              "interval_low": 1.3,
+              "interval_high": 7.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4576087",
+              "player_name": "Peyton Watson",
+              "stat": "assists",
+              "predicted": 2.0,
+              "actual": 0.0,
+              "delta": -2.0,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 2.6,
+              "departure": -0.6,
+              "interval_low": 0.0,
+              "interval_high": 4.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4576087",
+              "player_name": "Peyton Watson",
+              "stat": "threes",
+              "predicted": 1.7,
+              "actual": 0.0,
+              "delta": -1.7,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 0.9,
+              "departure": 0.8,
+              "interval_low": 0.1,
+              "interval_high": 3.3,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4066757",
+              "player_name": "Sam Merrill",
+              "stat": "points",
+              "predicted": 8.4,
+              "actual": 12.0,
+              "delta": 3.6,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 7.4,
+              "departure": 1.0,
+              "interval_low": 1.2,
+              "interval_high": 15.6,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4066757",
+              "player_name": "Sam Merrill",
+              "stat": "rebounds",
+              "predicted": 2.7,
+              "actual": 2.0,
+              "delta": -0.7,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 3.1,
+              "departure": -0.4,
+              "interval_low": 0.2,
+              "interval_high": 5.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4066757",
+              "player_name": "Sam Merrill",
+              "stat": "assists",
+              "predicted": 2.0,
+              "actual": 2.0,
+              "delta": -0.0,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.8,
+              "departure": 0.2,
+              "interval_low": 0.0,
+              "interval_high": 4.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4066757",
+              "player_name": "Sam Merrill",
+              "stat": "threes",
+              "predicted": 1.7,
+              "actual": 4.0,
+              "delta": 2.3,
+              "grade": "Way off",
+              "made_before_tip": true,
+              "baseline": 1.3,
+              "departure": 0.4,
+              "interval_low": 0.1,
+              "interval_high": 3.3,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4845367",
+              "player_name": "Stephon Castle",
+              "stat": "points",
+              "predicted": 20.4,
+              "actual": 23.0,
+              "delta": 2.6,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 16.2,
+              "departure": 4.2,
+              "interval_low": 10.4,
+              "interval_high": 30.4,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4845367",
+              "player_name": "Stephon Castle",
+              "stat": "rebounds",
+              "predicted": 5.6,
+              "actual": 6.0,
+              "delta": 0.4,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 4.5,
+              "departure": 1.1,
+              "interval_low": 2.0,
+              "interval_high": 9.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4845367",
+              "player_name": "Stephon Castle",
+              "stat": "assists",
+              "predicted": 6.8,
+              "actual": 14.0,
+              "delta": 7.2,
+              "grade": "Way off",
+              "made_before_tip": true,
+              "baseline": 5.9,
+              "departure": 0.9,
+              "interval_low": 3.6,
+              "interval_high": 10.0,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "4845367",
+              "player_name": "Stephon Castle",
+              "stat": "threes",
+              "predicted": 2.9,
+              "actual": 3.0,
+              "delta": 0.1,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.7,
+              "departure": 1.2,
+              "interval_low": 1.0,
+              "interval_high": 4.8,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5105809",
+              "player_name": "Tarris Reed Jr.",
+              "stat": "points",
+              "predicted": 2.5,
+              "actual": 8.0,
+              "delta": 5.5,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 1.6,
+              "departure": 0.9,
+              "interval_low": 0.0,
+              "interval_high": 7.2,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5105809",
+              "player_name": "Tarris Reed Jr.",
+              "stat": "rebounds",
+              "predicted": 2.9,
+              "actual": 4.0,
+              "delta": 1.1,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 3.2,
+              "departure": -0.3,
+              "interval_low": 0.2,
+              "interval_high": 5.6,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5105809",
+              "player_name": "Tarris Reed Jr.",
+              "stat": "assists",
+              "predicted": 0.5,
+              "actual": 0.0,
+              "delta": -0.5,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 0.3,
+              "departure": 0.2,
+              "interval_low": 0.0,
+              "interval_high": 1.6,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5105809",
+              "player_name": "Tarris Reed Jr.",
+              "stat": "threes",
+              "predicted": 0.0,
+              "actual": 0.0,
+              "delta": -0.0,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 0.0,
+              "departure": 0.0,
+              "interval_low": 0.0,
+              "interval_high": 0.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "6440",
+              "player_name": "Tobias Harris",
+              "stat": "points",
+              "predicted": 12.1,
+              "actual": 11.0,
+              "delta": -1.1,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 16.0,
+              "departure": -3.9,
+              "interval_low": 3.7,
+              "interval_high": 20.5,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "6440",
+              "player_name": "Tobias Harris",
+              "stat": "rebounds",
+              "predicted": 5.1,
+              "actual": 6.0,
+              "delta": 0.9,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 6.7,
+              "departure": -1.6,
+              "interval_low": 1.7,
+              "interval_high": 8.5,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "6440",
+              "player_name": "Tobias Harris",
+              "stat": "assists",
+              "predicted": 2.0,
+              "actual": 2.0,
+              "delta": -0.0,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.7,
+              "departure": 0.3,
+              "interval_low": 0.0,
+              "interval_high": 4.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "6440",
+              "player_name": "Tobias Harris",
+              "stat": "threes",
+              "predicted": 1.2,
+              "actual": 1.0,
+              "delta": -0.2,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.6,
+              "departure": -0.4,
+              "interval_low": 0.0,
+              "interval_high": 2.7,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5023693",
+              "player_name": "Tyrese Proctor",
+              "stat": "points",
+              "predicted": 4.8,
+              "actual": 0.0,
+              "delta": -4.8,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 10.8,
+              "departure": -6.0,
+              "interval_low": 0.0,
+              "interval_high": 10.4,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5023693",
+              "player_name": "Tyrese Proctor",
+              "stat": "rebounds",
+              "predicted": 1.4,
+              "actual": 1.0,
+              "delta": -0.4,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 3.6,
+              "departure": -2.2,
+              "interval_low": 0.0,
+              "interval_high": 3.5,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5023693",
+              "player_name": "Tyrese Proctor",
+              "stat": "assists",
+              "predicted": 1.2,
+              "actual": 0.0,
+              "delta": -1.2,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 2.8,
+              "departure": -1.6,
+              "interval_low": 0.0,
+              "interval_high": 2.8,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5023693",
+              "player_name": "Tyrese Proctor",
+              "stat": "threes",
+              "predicted": 0.6,
+              "actual": 0.0,
+              "delta": -0.6,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 1.8,
+              "departure": -1.2,
+              "interval_low": 0.0,
+              "interval_high": 1.8,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5104157",
+              "player_name": "Victor Wembanyama",
+              "stat": "points",
+              "predicted": 31.8,
+              "actual": 39.0,
+              "delta": 7.2,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 30.5,
+              "departure": 1.3,
+              "interval_low": 21.8,
+              "interval_high": 41.8,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5104157",
+              "player_name": "Victor Wembanyama",
+              "stat": "rebounds",
+              "predicted": 12.5,
+              "actual": 12.0,
+              "delta": -0.5,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 12.4,
+              "departure": 0.1,
+              "interval_low": 8.0,
+              "interval_high": 17.0,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5104157",
+              "player_name": "Victor Wembanyama",
+              "stat": "assists",
+              "predicted": 3.4,
+              "actual": 1.0,
+              "delta": -2.4,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 3.5,
+              "departure": -0.1,
+              "interval_low": 0.5,
+              "interval_high": 6.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910115",
+              "game_date": "2026-12-15",
+              "home_team": "CLE",
+              "away_team": "SAS",
+              "player_id": "5104157",
+              "player_name": "Victor Wembanyama",
+              "stat": "threes",
+              "predicted": 2.4,
+              "actual": 2.0,
+              "delta": -0.4,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 2.4,
+              "departure": -0.0,
+              "interval_low": 0.5,
+              "interval_high": 4.3,
+              "inside_interval": true
+            }
+          ]
+        },
+        {
+          "game_id": "401910116",
+          "game_date": "2026-12-15",
+          "home_team": "POR",
+          "away_team": "DEN",
+          "rows": [
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3064290",
+              "player_name": "Aaron Gordon",
+              "stat": "points",
+              "predicted": 9.5,
+              "actual": 8.0,
+              "delta": -1.5,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 8.8,
+              "departure": 0.7,
+              "interval_low": 1.3,
+              "interval_high": 17.7,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3064290",
+              "player_name": "Aaron Gordon",
+              "stat": "rebounds",
+              "predicted": 4.7,
+              "actual": 8.0,
+              "delta": 3.3,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 4.1,
+              "departure": 0.6,
+              "interval_low": 1.3,
+              "interval_high": 8.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3064290",
+              "player_name": "Aaron Gordon",
+              "stat": "assists",
+              "predicted": 2.7,
+              "actual": 2.0,
+              "delta": -0.7,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 1.8,
+              "departure": 0.9,
+              "interval_low": 0.4,
+              "interval_high": 5.0,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3064290",
+              "player_name": "Aaron Gordon",
+              "stat": "threes",
+              "predicted": 0.8,
+              "actual": 0.0,
+              "delta": -0.8,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 0.7,
+              "departure": 0.1,
+              "interval_low": 0.0,
+              "interval_high": 2.0,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4592435",
+              "player_name": "Branden Carlson",
+              "stat": "points",
+              "predicted": 2.5,
+              "actual": 3.0,
+              "delta": 0.5,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 2.6,
+              "departure": -0.1,
+              "interval_low": 0.0,
+              "interval_high": 7.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4592435",
+              "player_name": "Branden Carlson",
+              "stat": "rebounds",
+              "predicted": 2.2,
+              "actual": 1.0,
+              "delta": -1.2,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 2.5,
+              "departure": -0.3,
+              "interval_low": 0.0,
+              "interval_high": 4.6,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4592435",
+              "player_name": "Branden Carlson",
+              "stat": "assists",
+              "predicted": 0.4,
+              "actual": 1.0,
+              "delta": 0.6,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 0.4,
+              "departure": -0.0,
+              "interval_low": 0.0,
+              "interval_high": 1.5,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4592435",
+              "player_name": "Branden Carlson",
+              "stat": "threes",
+              "predicted": 0.2,
+              "actual": 1.0,
+              "delta": 0.8,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 0.2,
+              "departure": 0.0,
+              "interval_low": 0.0,
+              "interval_high": 1.0,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3138196",
+              "player_name": "Cameron Johnson",
+              "stat": "points",
+              "predicted": 11.7,
+              "actual": 9.0,
+              "delta": -2.7,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 12.3,
+              "departure": -0.6,
+              "interval_low": 3.3,
+              "interval_high": 20.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3138196",
+              "player_name": "Cameron Johnson",
+              "stat": "rebounds",
+              "predicted": 2.9,
+              "actual": 3.0,
+              "delta": 0.1,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 3.2,
+              "departure": -0.3,
+              "interval_low": 0.2,
+              "interval_high": 5.6,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3138196",
+              "player_name": "Cameron Johnson",
+              "stat": "assists",
+              "predicted": 3.0,
+              "actual": 2.0,
+              "delta": -1.0,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 2.1,
+              "departure": 0.9,
+              "interval_low": 0.7,
+              "interval_high": 5.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3138196",
+              "player_name": "Cameron Johnson",
+              "stat": "threes",
+              "predicted": 2.0,
+              "actual": 1.0,
+              "delta": -1.0,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 1.9,
+              "departure": 0.1,
+              "interval_low": 0.3,
+              "interval_high": 3.7,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4706557",
+              "player_name": "Chris Youngblood",
+              "stat": "points",
+              "predicted": 4.0,
+              "actual": 3.0,
+              "delta": -1.0,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 4.2,
+              "departure": -0.2,
+              "interval_low": 0.0,
+              "interval_high": 9.6,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4706557",
+              "player_name": "Chris Youngblood",
+              "stat": "rebounds",
+              "predicted": 1.2,
+              "actual": 0.0,
+              "delta": -1.2,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 1.0,
+              "departure": 0.2,
+              "interval_low": 0.0,
+              "interval_high": 3.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4706557",
+              "player_name": "Chris Youngblood",
+              "stat": "assists",
+              "predicted": 0.6,
+              "actual": 1.0,
+              "delta": 0.4,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 0.7,
+              "departure": -0.1,
+              "interval_low": 0.0,
+              "interval_high": 1.9,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4706557",
+              "player_name": "Chris Youngblood",
+              "stat": "threes",
+              "predicted": 0.9,
+              "actual": 1.0,
+              "delta": 0.1,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.0,
+              "departure": -0.1,
+              "interval_low": 0.0,
+              "interval_high": 2.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4431767",
+              "player_name": "Christian Braun",
+              "stat": "points",
+              "predicted": 13.8,
+              "actual": 9.0,
+              "delta": -4.8,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 11.8,
+              "departure": 2.0,
+              "interval_low": 5.4,
+              "interval_high": 22.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4431767",
+              "player_name": "Christian Braun",
+              "stat": "rebounds",
+              "predicted": 4.4,
+              "actual": 7.0,
+              "delta": 2.6,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 4.1,
+              "departure": 0.3,
+              "interval_low": 1.0,
+              "interval_high": 7.8,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4431767",
+              "player_name": "Christian Braun",
+              "stat": "assists",
+              "predicted": 2.9,
+              "actual": 1.0,
+              "delta": -1.9,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 2.7,
+              "departure": 0.2,
+              "interval_low": 0.6,
+              "interval_high": 5.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4431767",
+              "player_name": "Christian Braun",
+              "stat": "threes",
+              "predicted": 1.8,
+              "actual": 1.0,
+              "delta": -0.8,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 1.2,
+              "departure": 0.6,
+              "interval_low": 0.1,
+              "interval_high": 3.5,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3978",
+              "player_name": "DeMar DeRozan",
+              "stat": "points",
+              "predicted": 10.3,
+              "actual": 17.0,
+              "delta": 6.7,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 9.1,
+              "departure": 1.2,
+              "interval_low": 1.9,
+              "interval_high": 18.7,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3978",
+              "player_name": "DeMar DeRozan",
+              "stat": "rebounds",
+              "predicted": 2.7,
+              "actual": 4.0,
+              "delta": 1.3,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 1.6,
+              "departure": 1.1,
+              "interval_low": 0.2,
+              "interval_high": 5.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3978",
+              "player_name": "DeMar DeRozan",
+              "stat": "assists",
+              "predicted": 1.9,
+              "actual": 1.0,
+              "delta": -0.9,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 2.9,
+              "departure": -1.0,
+              "interval_low": 0.0,
+              "interval_high": 4.0,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3978",
+              "player_name": "DeMar DeRozan",
+              "stat": "threes",
+              "predicted": 0.4,
+              "actual": 1.0,
+              "delta": 0.6,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 0.1,
+              "departure": 0.3,
+              "interval_low": 0.0,
+              "interval_high": 1.4,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4683021",
+              "player_name": "Deni Avdija",
+              "stat": "points",
+              "predicted": 23.9,
+              "actual": 25.0,
+              "delta": 1.1,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 25.1,
+              "departure": -1.2,
+              "interval_low": 13.9,
+              "interval_high": 33.9,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4683021",
+              "player_name": "Deni Avdija",
+              "stat": "rebounds",
+              "predicted": 8.4,
+              "actual": 3.0,
+              "delta": -5.4,
+              "grade": "Way off",
+              "made_before_tip": true,
+              "baseline": 6.3,
+              "departure": 2.1,
+              "interval_low": 3.9,
+              "interval_high": 12.9,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4683021",
+              "player_name": "Deni Avdija",
+              "stat": "assists",
+              "predicted": 6.4,
+              "actual": 6.0,
+              "delta": -0.4,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 6.6,
+              "departure": -0.2,
+              "interval_low": 3.2,
+              "interval_high": 9.6,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4683021",
+              "player_name": "Deni Avdija",
+              "stat": "threes",
+              "predicted": 2.3,
+              "actual": 1.0,
+              "delta": -1.3,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 2.4,
+              "departure": -0.1,
+              "interval_low": 0.4,
+              "interval_high": 4.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "5105565",
+              "player_name": "Donovan Clingan",
+              "stat": "points",
+              "predicted": 12.0,
+              "actual": 13.0,
+              "delta": 1.0,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 11.0,
+              "departure": 1.0,
+              "interval_low": 3.6,
+              "interval_high": 20.4,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "5105565",
+              "player_name": "Donovan Clingan",
+              "stat": "rebounds",
+              "predicted": 11.0,
+              "actual": 8.0,
+              "delta": -3.0,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 10.7,
+              "departure": 0.3,
+              "interval_low": 6.5,
+              "interval_high": 15.5,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "5105565",
+              "player_name": "Donovan Clingan",
+              "stat": "assists",
+              "predicted": 2.6,
+              "actual": 3.0,
+              "delta": 0.4,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 2.1,
+              "departure": 0.5,
+              "interval_low": 0.5,
+              "interval_high": 4.7,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "5105565",
+              "player_name": "Donovan Clingan",
+              "stat": "threes",
+              "predicted": 1.0,
+              "actual": 0.0,
+              "delta": -1.0,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 0.7,
+              "departure": 0.3,
+              "interval_low": 0.0,
+              "interval_high": 2.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4279888",
+              "player_name": "Ja Morant",
+              "stat": "points",
+              "predicted": 17.6,
+              "actual": 21.0,
+              "delta": 3.4,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 17.5,
+              "departure": 0.1,
+              "interval_low": 8.5,
+              "interval_high": 26.7,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4279888",
+              "player_name": "Ja Morant",
+              "stat": "rebounds",
+              "predicted": 2.7,
+              "actual": 7.0,
+              "delta": 4.3,
+              "grade": "Way off",
+              "made_before_tip": true,
+              "baseline": 2.6,
+              "departure": 0.1,
+              "interval_low": 0.2,
+              "interval_high": 5.2,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4279888",
+              "player_name": "Ja Morant",
+              "stat": "assists",
+              "predicted": 5.5,
+              "actual": 4.0,
+              "delta": -1.5,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 6.3,
+              "departure": -0.8,
+              "interval_low": 2.3,
+              "interval_high": 8.7,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4279888",
+              "player_name": "Ja Morant",
+              "stat": "threes",
+              "predicted": 1.5,
+              "actual": 1.0,
+              "delta": -0.5,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 1.5,
+              "departure": 0.0,
+              "interval_low": 0.0,
+              "interval_high": 3.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3936299",
+              "player_name": "Jamal Murray",
+              "stat": "points",
+              "predicted": 24.5,
+              "actual": 20.0,
+              "delta": -4.5,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 25.3,
+              "departure": -0.8,
+              "interval_low": 14.5,
+              "interval_high": 34.5,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3936299",
+              "player_name": "Jamal Murray",
+              "stat": "rebounds",
+              "predicted": 3.8,
+              "actual": 2.0,
+              "delta": -1.8,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 4.7,
+              "departure": -0.9,
+              "interval_low": 0.8,
+              "interval_high": 6.8,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3936299",
+              "player_name": "Jamal Murray",
+              "stat": "assists",
+              "predicted": 4.6,
+              "actual": 2.0,
+              "delta": -2.6,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 5.7,
+              "departure": -1.1,
+              "interval_low": 1.7,
+              "interval_high": 7.5,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3936299",
+              "player_name": "Jamal Murray",
+              "stat": "threes",
+              "predicted": 2.6,
+              "actual": 2.0,
+              "delta": -0.6,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 2.6,
+              "departure": -0.0,
+              "interval_low": 0.7,
+              "interval_high": 4.5,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4703889",
+              "player_name": "Jayson Kent",
+              "stat": "points",
+              "predicted": 3.7,
+              "actual": 10.0,
+              "delta": 6.3,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 4.5,
+              "departure": -0.8,
+              "interval_low": 0.0,
+              "interval_high": 9.3,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4703889",
+              "player_name": "Jayson Kent",
+              "stat": "rebounds",
+              "predicted": 1.5,
+              "actual": 5.0,
+              "delta": 3.5,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 1.5,
+              "departure": -0.0,
+              "interval_low": 0.0,
+              "interval_high": 3.9,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4703889",
+              "player_name": "Jayson Kent",
+              "stat": "assists",
+              "predicted": 0.2,
+              "actual": 1.0,
+              "delta": 0.8,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 0.2,
+              "departure": 0.0,
+              "interval_low": 0.0,
+              "interval_high": 1.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4703889",
+              "player_name": "Jayson Kent",
+              "stat": "threes",
+              "predicted": 0.9,
+              "actual": 2.0,
+              "delta": 1.1,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 1.1,
+              "departure": -0.2,
+              "interval_low": 0.0,
+              "interval_high": 2.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4593043",
+              "player_name": "John Tonje",
+              "stat": "points",
+              "predicted": 2.5,
+              "actual": 3.0,
+              "delta": 0.5,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 3.5,
+              "departure": -1.0,
+              "interval_low": 0.0,
+              "interval_high": 7.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4593043",
+              "player_name": "John Tonje",
+              "stat": "rebounds",
+              "predicted": 1.2,
+              "actual": 1.0,
+              "delta": -0.2,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.2,
+              "departure": -0.0,
+              "interval_low": 0.0,
+              "interval_high": 3.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4593043",
+              "player_name": "John Tonje",
+              "stat": "assists",
+              "predicted": 0.5,
+              "actual": 0.0,
+              "delta": -0.5,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 0.7,
+              "departure": -0.2,
+              "interval_low": 0.0,
+              "interval_high": 1.6,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4593043",
+              "player_name": "John Tonje",
+              "stat": "threes",
+              "predicted": 0.4,
+              "actual": 1.0,
+              "delta": 0.6,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 0.6,
+              "departure": -0.2,
+              "interval_low": 0.0,
+              "interval_high": 1.4,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4432181",
+              "player_name": "Julian Strawther",
+              "stat": "points",
+              "predicted": 9.9,
+              "actual": 10.0,
+              "delta": 0.1,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 13.7,
+              "departure": -3.8,
+              "interval_low": 1.7,
+              "interval_high": 18.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4432181",
+              "player_name": "Julian Strawther",
+              "stat": "rebounds",
+              "predicted": 3.1,
+              "actual": 1.0,
+              "delta": -2.1,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 3.4,
+              "departure": -0.3,
+              "interval_low": 0.4,
+              "interval_high": 5.8,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4432181",
+              "player_name": "Julian Strawther",
+              "stat": "assists",
+              "predicted": 1.7,
+              "actual": 4.0,
+              "delta": 2.3,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 1.4,
+              "departure": 0.3,
+              "interval_low": 0.0,
+              "interval_high": 3.5,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4432181",
+              "player_name": "Julian Strawther",
+              "stat": "threes",
+              "predicted": 1.6,
+              "actual": 0.0,
+              "delta": -1.6,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 2.3,
+              "departure": -0.7,
+              "interval_low": 0.0,
+              "interval_high": 3.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4277848",
+              "player_name": "Marvin Bagley III",
+              "stat": "points",
+              "predicted": 6.2,
+              "actual": 10.0,
+              "delta": 3.8,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 6.4,
+              "departure": -0.2,
+              "interval_low": 0.0,
+              "interval_high": 12.6,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4277848",
+              "player_name": "Marvin Bagley III",
+              "stat": "rebounds",
+              "predicted": 3.5,
+              "actual": 1.0,
+              "delta": -2.5,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 3.1,
+              "departure": 0.4,
+              "interval_low": 0.7,
+              "interval_high": 6.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4277848",
+              "player_name": "Marvin Bagley III",
+              "stat": "assists",
+              "predicted": 0.6,
+              "actual": 2.0,
+              "delta": 1.4,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 0.3,
+              "departure": 0.3,
+              "interval_low": 0.0,
+              "interval_high": 1.9,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4277848",
+              "player_name": "Marvin Bagley III",
+              "stat": "threes",
+              "predicted": 0.6,
+              "actual": 2.0,
+              "delta": 1.4,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 0.1,
+              "departure": 0.5,
+              "interval_low": 0.0,
+              "interval_high": 1.8,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4066399",
+              "player_name": "Micah Potter",
+              "stat": "points",
+              "predicted": 3.9,
+              "actual": 0.0,
+              "delta": -3.9,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 2.1,
+              "departure": 1.8,
+              "interval_low": 0.0,
+              "interval_high": 9.5,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4066399",
+              "player_name": "Micah Potter",
+              "stat": "rebounds",
+              "predicted": 3.0,
+              "actual": 0.0,
+              "delta": -3.0,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 2.0,
+              "departure": 1.0,
+              "interval_low": 0.3,
+              "interval_high": 5.7,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4066399",
+              "player_name": "Micah Potter",
+              "stat": "assists",
+              "predicted": 0.8,
+              "actual": 0.0,
+              "delta": -0.8,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 0.4,
+              "departure": 0.4,
+              "interval_low": 0.0,
+              "interval_high": 2.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4066399",
+              "player_name": "Micah Potter",
+              "stat": "threes",
+              "predicted": 0.6,
+              "actual": 0.0,
+              "delta": -0.6,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 0.3,
+              "departure": 0.3,
+              "interval_low": 0.0,
+              "interval_high": 1.8,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3112335",
+              "player_name": "Nikola Jokic",
+              "stat": "points",
+              "predicted": 23.2,
+              "actual": 30.0,
+              "delta": 6.8,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 24.4,
+              "departure": -1.2,
+              "interval_low": 13.2,
+              "interval_high": 33.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3112335",
+              "player_name": "Nikola Jokic",
+              "stat": "rebounds",
+              "predicted": 10.1,
+              "actual": 5.0,
+              "delta": -5.1,
+              "grade": "Way off",
+              "made_before_tip": true,
+              "baseline": 9.9,
+              "departure": 0.2,
+              "interval_low": 5.6,
+              "interval_high": 14.6,
+              "inside_interval": false
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3112335",
+              "player_name": "Nikola Jokic",
+              "stat": "assists",
+              "predicted": 8.2,
+              "actual": 6.0,
+              "delta": -2.2,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 8.7,
+              "departure": -0.5,
+              "interval_low": 5.0,
+              "interval_high": 11.4,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "3112335",
+              "player_name": "Nikola Jokic",
+              "stat": "threes",
+              "predicted": 1.4,
+              "actual": 1.0,
+              "delta": -0.4,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.3,
+              "departure": 0.1,
+              "interval_low": 0.0,
+              "interval_high": 2.9,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4066211",
+              "player_name": "Robert Williams III",
+              "stat": "points",
+              "predicted": 5.8,
+              "actual": 0.0,
+              "delta": -5.8,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 4.9,
+              "departure": 0.9,
+              "interval_low": 0.0,
+              "interval_high": 12.0,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4066211",
+              "player_name": "Robert Williams III",
+              "stat": "rebounds",
+              "predicted": 6.5,
+              "actual": 7.0,
+              "delta": 0.5,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 6.2,
+              "departure": 0.3,
+              "interval_low": 2.9,
+              "interval_high": 10.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4066211",
+              "player_name": "Robert Williams III",
+              "stat": "assists",
+              "predicted": 1.0,
+              "actual": 0.0,
+              "delta": -1.0,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 1.3,
+              "departure": -0.3,
+              "interval_low": 0.0,
+              "interval_high": 2.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4066211",
+              "player_name": "Robert Williams III",
+              "stat": "threes",
+              "predicted": 0.0,
+              "actual": 0.0,
+              "delta": -0.0,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 0.0,
+              "departure": 0.0,
+              "interval_low": 0.0,
+              "interval_high": 0.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4433629",
+              "player_name": "Ryan Nembhard",
+              "stat": "points",
+              "predicted": 4.8,
+              "actual": 5.0,
+              "delta": 0.2,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 5.4,
+              "departure": -0.6,
+              "interval_low": 0.0,
+              "interval_high": 10.4,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4433629",
+              "player_name": "Ryan Nembhard",
+              "stat": "rebounds",
+              "predicted": 1.2,
+              "actual": 2.0,
+              "delta": 0.8,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.7,
+              "departure": -0.5,
+              "interval_low": 0.0,
+              "interval_high": 3.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4433629",
+              "player_name": "Ryan Nembhard",
+              "stat": "assists",
+              "predicted": 3.1,
+              "actual": 3.0,
+              "delta": -0.1,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 4.8,
+              "departure": -1.7,
+              "interval_low": 0.8,
+              "interval_high": 5.4,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4433629",
+              "player_name": "Ryan Nembhard",
+              "stat": "threes",
+              "predicted": 0.4,
+              "actual": 1.0,
+              "delta": 0.6,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 0.5,
+              "departure": -0.1,
+              "interval_low": 0.0,
+              "interval_high": 1.4,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4683678",
+              "player_name": "Scoot Henderson",
+              "stat": "points",
+              "predicted": 14.1,
+              "actual": 11.0,
+              "delta": -3.1,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 9.8,
+              "departure": 4.3,
+              "interval_low": 5.7,
+              "interval_high": 22.5,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4683678",
+              "player_name": "Scoot Henderson",
+              "stat": "rebounds",
+              "predicted": 3.6,
+              "actual": 4.0,
+              "delta": 0.4,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.7,
+              "departure": 1.9,
+              "interval_low": 0.8,
+              "interval_high": 6.4,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4683678",
+              "player_name": "Scoot Henderson",
+              "stat": "assists",
+              "predicted": 2.7,
+              "actual": 2.0,
+              "delta": -0.7,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 1.5,
+              "departure": 1.2,
+              "interval_low": 0.4,
+              "interval_high": 5.0,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4683678",
+              "player_name": "Scoot Henderson",
+              "stat": "threes",
+              "predicted": 2.0,
+              "actual": 2.0,
+              "delta": 0.0,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.3,
+              "departure": 0.7,
+              "interval_low": 0.3,
+              "interval_high": 3.7,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "5081727",
+              "player_name": "Sidy Cissoko",
+              "stat": "points",
+              "predicted": 9.4,
+              "actual": 9.0,
+              "delta": -0.4,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 8.5,
+              "departure": 0.9,
+              "interval_low": 1.2,
+              "interval_high": 17.6,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "5081727",
+              "player_name": "Sidy Cissoko",
+              "stat": "rebounds",
+              "predicted": 4.0,
+              "actual": 5.0,
+              "delta": 1.0,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 3.6,
+              "departure": 0.4,
+              "interval_low": 1.0,
+              "interval_high": 7.0,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "5081727",
+              "player_name": "Sidy Cissoko",
+              "stat": "assists",
+              "predicted": 2.0,
+              "actual": 0.0,
+              "delta": -2.0,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 2.4,
+              "departure": -0.4,
+              "interval_low": 0.0,
+              "interval_high": 4.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "5081727",
+              "player_name": "Sidy Cissoko",
+              "stat": "threes",
+              "predicted": 1.5,
+              "actual": 1.0,
+              "delta": -0.5,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 1.8,
+              "departure": -0.3,
+              "interval_low": 0.0,
+              "interval_high": 3.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4431736",
+              "player_name": "Toumani Camara",
+              "stat": "points",
+              "predicted": 14.0,
+              "actual": 13.0,
+              "delta": -1.0,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 12.3,
+              "departure": 1.7,
+              "interval_low": 5.6,
+              "interval_high": 22.4,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4431736",
+              "player_name": "Toumani Camara",
+              "stat": "rebounds",
+              "predicted": 5.0,
+              "actual": 4.0,
+              "delta": -1.0,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 4.0,
+              "departure": 1.0,
+              "interval_low": 1.6,
+              "interval_high": 8.4,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4431736",
+              "player_name": "Toumani Camara",
+              "stat": "assists",
+              "predicted": 1.9,
+              "actual": 2.0,
+              "delta": 0.1,
+              "grade": "On the number",
+              "made_before_tip": true,
+              "baseline": 1.6,
+              "departure": 0.3,
+              "interval_low": 0.0,
+              "interval_high": 4.0,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4431736",
+              "player_name": "Toumani Camara",
+              "stat": "threes",
+              "predicted": 2.4,
+              "actual": 3.0,
+              "delta": 0.6,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 2.1,
+              "departure": 0.3,
+              "interval_low": 0.5,
+              "interval_high": 4.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4698719",
+              "player_name": "Trevon Brazile",
+              "stat": "points",
+              "predicted": 6.0,
+              "actual": 2.0,
+              "delta": -4.0,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 6.5,
+              "departure": -0.5,
+              "interval_low": 0.0,
+              "interval_high": 12.2,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4698719",
+              "player_name": "Trevon Brazile",
+              "stat": "rebounds",
+              "predicted": 3.5,
+              "actual": 5.0,
+              "delta": 1.5,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 4.1,
+              "departure": -0.6,
+              "interval_low": 0.7,
+              "interval_high": 6.3,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4698719",
+              "player_name": "Trevon Brazile",
+              "stat": "assists",
+              "predicted": 0.8,
+              "actual": 0.0,
+              "delta": -0.8,
+              "grade": "Close",
+              "made_before_tip": true,
+              "baseline": 0.6,
+              "departure": 0.2,
+              "interval_low": 0.0,
+              "interval_high": 2.1,
+              "inside_interval": true
+            },
+            {
+              "game_id": "401910116",
+              "game_date": "2026-12-15",
+              "home_team": "POR",
+              "away_team": "DEN",
+              "player_id": "4698719",
+              "player_name": "Trevon Brazile",
+              "stat": "threes",
+              "predicted": 0.9,
+              "actual": 0.0,
+              "delta": -0.9,
+              "grade": "Off",
+              "made_before_tip": true,
+              "baseline": 0.6,
+              "departure": 0.3,
+              "interval_low": 0.0,
+              "interval_high": 2.1,
+              "inside_interval": true
+            }
+          ]
+        }
+      ]
+    },
+    "most_confident": [
+      {
+        "game_id": "401910115",
+        "game_date": "2026-12-15",
+        "home_team": "CLE",
+        "away_team": "SAS",
+        "player_id": "5023693",
+        "player_name": "Tyrese Proctor",
+        "stat": "points",
+        "predicted": 4.8,
+        "actual": 0.0,
+        "delta": -4.8,
+        "grade": "Off",
+        "made_before_tip": true,
+        "baseline": 10.8,
+        "departure": -6.0,
+        "interval_low": 0.0,
+        "interval_high": 10.4,
+        "inside_interval": true
+      },
+      {
+        "game_id": "401910116",
+        "game_date": "2026-12-15",
+        "home_team": "POR",
+        "away_team": "DEN",
+        "player_id": "4683678",
+        "player_name": "Scoot Henderson",
+        "stat": "points",
+        "predicted": 14.1,
+        "actual": 11.0,
+        "delta": -3.1,
+        "grade": "Close",
+        "made_before_tip": true,
+        "baseline": 9.8,
+        "departure": 4.3,
+        "interval_low": 5.7,
+        "interval_high": 22.5,
+        "inside_interval": true
+      },
+      {
+        "game_id": "401910115",
+        "game_date": "2026-12-15",
+        "home_team": "CLE",
+        "away_team": "SAS",
+        "player_id": "4576087",
+        "player_name": "Peyton Watson",
+        "stat": "points",
+        "predicted": 12.4,
+        "actual": 10.0,
+        "delta": -2.4,
+        "grade": "Close",
+        "made_before_tip": true,
+        "baseline": 8.1,
+        "departure": 4.3,
+        "interval_low": 4.0,
+        "interval_high": 20.8,
+        "inside_interval": true
+      },
+      {
+        "game_id": "401910115",
+        "game_date": "2026-12-15",
+        "home_team": "CLE",
+        "away_team": "SAS",
+        "player_id": "4845367",
+        "player_name": "Stephon Castle",
+        "stat": "points",
+        "predicted": 20.4,
+        "actual": 23.0,
+        "delta": 2.6,
+        "grade": "Close",
+        "made_before_tip": true,
+        "baseline": 16.2,
+        "departure": 4.2,
+        "interval_low": 10.4,
+        "interval_high": 30.4,
+        "inside_interval": true
+      },
+      {
+        "game_id": "401910115",
+        "game_date": "2026-12-15",
+        "home_team": "CLE",
+        "away_team": "SAS",
+        "player_id": "3992",
+        "player_name": "James Harden",
+        "stat": "points",
+        "predicted": 20.6,
+        "actual": 24.0,
+        "delta": 3.4,
+        "grade": "Close",
+        "made_before_tip": true,
+        "baseline": 16.5,
+        "departure": 4.1,
+        "interval_low": 10.6,
+        "interval_high": 30.6,
+        "inside_interval": true
+      },
+      {
+        "game_id": "401910115",
+        "game_date": "2026-12-15",
+        "home_team": "CLE",
+        "away_team": "SAS",
+        "player_id": "6440",
+        "player_name": "Tobias Harris",
+        "stat": "points",
+        "predicted": 12.1,
+        "actual": 11.0,
+        "delta": -1.1,
+        "grade": "On the number",
+        "made_before_tip": true,
+        "baseline": 16.0,
+        "departure": -3.9,
+        "interval_low": 3.7,
+        "interval_high": 20.5,
+        "inside_interval": true
+      },
+      {
+        "game_id": "401910116",
+        "game_date": "2026-12-15",
+        "home_team": "POR",
+        "away_team": "DEN",
+        "player_id": "4432181",
+        "player_name": "Julian Strawther",
+        "stat": "points",
+        "predicted": 9.9,
+        "actual": 10.0,
+        "delta": 0.1,
+        "grade": "On the number",
+        "made_before_tip": true,
+        "baseline": 13.7,
+        "departure": -3.8,
+        "interval_low": 1.7,
+        "interval_high": 18.1,
+        "inside_interval": true
+      },
+      {
+        "game_id": "401910115",
+        "game_date": "2026-12-15",
+        "home_team": "CLE",
+        "away_team": "SAS",
+        "player_id": "4592479",
+        "player_name": "Julian Champagnie",
+        "stat": "points",
+        "predicted": 10.7,
+        "actual": 6.0,
+        "delta": -4.7,
+        "grade": "Off",
+        "made_before_tip": true,
+        "baseline": 8.3,
+        "departure": 2.4,
+        "interval_low": 2.3,
+        "interval_high": 19.1,
+        "inside_interval": true
+      }
+    ],
+    "biggest_surprises": [
+      {
+        "game_id": "401910115",
+        "game_date": "2026-12-15",
+        "home_team": "CLE",
+        "away_team": "SAS",
+        "player_id": "4683747",
+        "player_name": "Jaylon Tyson",
+        "stat": "points",
+        "predicted": 8.2,
+        "actual": 0.0,
+        "delta": -8.2,
+        "grade": "Off",
+        "made_before_tip": true,
+        "baseline": 9.8,
+        "departure": -1.6,
+        "interval_low": 1.0,
+        "interval_high": 15.4,
+        "inside_interval": false
+      },
+      {
+        "game_id": "401910115",
+        "game_date": "2026-12-15",
+        "home_team": "CLE",
+        "away_team": "SAS",
+        "player_id": "4845367",
+        "player_name": "Stephon Castle",
+        "stat": "assists",
+        "predicted": 6.8,
+        "actual": 14.0,
+        "delta": 7.2,
+        "grade": "Way off",
+        "made_before_tip": true,
+        "baseline": 5.9,
+        "departure": 0.9,
+        "interval_low": 3.6,
+        "interval_high": 10.0,
+        "inside_interval": false
+      },
+      {
+        "game_id": "401910115",
+        "game_date": "2026-12-15",
+        "home_team": "CLE",
+        "away_team": "SAS",
+        "player_id": "5104157",
+        "player_name": "Victor Wembanyama",
+        "stat": "points",
+        "predicted": 31.8,
+        "actual": 39.0,
+        "delta": 7.2,
+        "grade": "Off",
+        "made_before_tip": true,
+        "baseline": 30.5,
+        "departure": 1.3,
+        "interval_low": 21.8,
+        "interval_high": 41.8,
+        "inside_interval": true
+      },
+      {
+        "game_id": "401910116",
+        "game_date": "2026-12-15",
+        "home_team": "POR",
+        "away_team": "DEN",
+        "player_id": "3112335",
+        "player_name": "Nikola Jokic",
+        "stat": "points",
+        "predicted": 23.2,
+        "actual": 30.0,
+        "delta": 6.8,
+        "grade": "Off",
+        "made_before_tip": true,
+        "baseline": 24.4,
+        "departure": -1.2,
+        "interval_low": 13.2,
+        "interval_high": 33.2,
+        "inside_interval": true
+      },
+      {
+        "game_id": "401910116",
+        "game_date": "2026-12-15",
+        "home_team": "POR",
+        "away_team": "DEN",
+        "player_id": "3978",
+        "player_name": "DeMar DeRozan",
+        "stat": "points",
+        "predicted": 10.3,
+        "actual": 17.0,
+        "delta": 6.7,
+        "grade": "Off",
+        "made_before_tip": true,
+        "baseline": 9.1,
+        "departure": 1.2,
+        "interval_low": 1.9,
+        "interval_high": 18.7,
+        "inside_interval": true
+      },
+      {
+        "game_id": "401910116",
+        "game_date": "2026-12-15",
+        "home_team": "POR",
+        "away_team": "DEN",
+        "player_id": "4703889",
+        "player_name": "Jayson Kent",
+        "stat": "points",
+        "predicted": 3.7,
+        "actual": 10.0,
+        "delta": 6.3,
+        "grade": "Off",
+        "made_before_tip": true,
+        "baseline": 4.5,
+        "departure": -0.8,
+        "interval_low": 0.0,
+        "interval_high": 9.3,
+        "inside_interval": false
+      },
+      {
+        "game_id": "401910115",
+        "game_date": "2026-12-15",
+        "home_team": "CLE",
+        "away_team": "SAS",
+        "player_id": "5107968",
+        "player_name": "Ja'Kobi Gillespie",
+        "stat": "points",
+        "predicted": 6.1,
+        "actual": 0.0,
+        "delta": -6.1,
+        "grade": "Off",
+        "made_before_tip": true,
+        "baseline": 7.7,
+        "departure": -1.5,
+        "interval_low": 0.0,
+        "interval_high": 12.3,
+        "inside_interval": true
+      },
+      {
+        "game_id": "401910116",
+        "game_date": "2026-12-15",
+        "home_team": "POR",
+        "away_team": "DEN",
+        "player_id": "4066211",
+        "player_name": "Robert Williams III",
+        "stat": "points",
+        "predicted": 5.8,
+        "actual": 0.0,
+        "delta": -5.8,
+        "grade": "Off",
+        "made_before_tip": true,
+        "baseline": 4.9,
+        "departure": 0.9,
+        "interval_low": 0.0,
+        "interval_high": 12.0,
+        "inside_interval": true
+      }
+    ],
+    "n_with_baseline": 168,
     "aggregates": {
       "basis": "Prop-model tracking over the whole counted record: every counted projection made before tip-off (the earliest recorded projection per player and stat whose own timestamp proves it was made in time), graded against what the player did. Per stat: the average miss, the average signed miss, and how the grades fall across the bands, beside the model's own holdout error for the stat.",
-      "from_date": null,
-      "to_date": null,
-      "n_days": 0,
-      "total": 0,
-      "per_stat": [],
-      "daily": []
+      "from_date": "2026-10-03",
+      "to_date": "2026-12-15",
+      "n_days": 38,
+      "total": 23512,
+      "per_stat": [
+        {
+          "stat": "points",
+          "n": 5878,
+          "mae": 5.276,
+          "bias": -0.079,
+          "holdout_mae": 4.602938855763972,
+          "band_n": 5878,
+          "bands": [
+            {
+              "grade": "On the number",
+              "n": 1630,
+              "pct": 27.7
+            },
+            {
+              "grade": "Close",
+              "n": 1560,
+              "pct": 26.5
+            },
+            {
+              "grade": "Off",
+              "n": 1760,
+              "pct": 29.9
+            },
+            {
+              "grade": "Way off",
+              "n": 928,
+              "pct": 15.8
+            }
+          ],
+          "interval_coverage": 80.0,
+          "interval_n": 5878,
+          "interval_coverage_by_tercile": [
+            {
+              "tercile": "low",
+              "upper": 6.7,
+              "n": 2001,
+              "coverage": 84.1
+            },
+            {
+              "tercile": "mid",
+              "upper": 11.300000000000002,
+              "n": 1931,
+              "coverage": 77.7
+            },
+            {
+              "tercile": "high",
+              "upper": null,
+              "n": 1946,
+              "coverage": 78.0
+            }
+          ]
+        },
+        {
+          "stat": "rebounds",
+          "n": 5878,
+          "mae": 2.135,
+          "bias": 0.033,
+          "holdout_mae": 1.9181133576824259,
+          "band_n": 5878,
+          "bands": [
+            {
+              "grade": "On the number",
+              "n": 1745,
+              "pct": 29.7
+            },
+            {
+              "grade": "Close",
+              "n": 1524,
+              "pct": 25.9
+            },
+            {
+              "grade": "Off",
+              "n": 1750,
+              "pct": 29.8
+            },
+            {
+              "grade": "Way off",
+              "n": 859,
+              "pct": 14.6
+            }
+          ],
+          "interval_coverage": 80.1,
+          "interval_n": 5878,
+          "interval_coverage_by_tercile": [
+            {
+              "tercile": "low",
+              "upper": 2.6,
+              "n": 2051,
+              "coverage": 82.5
+            },
+            {
+              "tercile": "mid",
+              "upper": 4.2,
+              "n": 1900,
+              "coverage": 78.4
+            },
+            {
+              "tercile": "high",
+              "upper": null,
+              "n": 1927,
+              "coverage": 79.2
+            }
+          ]
+        },
+        {
+          "stat": "assists",
+          "n": 5878,
+          "mae": 1.5,
+          "bias": 0.024,
+          "holdout_mae": 1.3530448714322416,
+          "band_n": 5878,
+          "bands": [
+            {
+              "grade": "On the number",
+              "n": 1825,
+              "pct": 31.0
+            },
+            {
+              "grade": "Close",
+              "n": 1562,
+              "pct": 26.6
+            },
+            {
+              "grade": "Off",
+              "n": 1646,
+              "pct": 28.0
+            },
+            {
+              "grade": "Way off",
+              "n": 845,
+              "pct": 14.4
+            }
+          ],
+          "interval_coverage": 80.1,
+          "interval_n": 5878,
+          "interval_coverage_by_tercile": [
+            {
+              "tercile": "low",
+              "upper": 1.3,
+              "n": 2099,
+              "coverage": 82.8
+            },
+            {
+              "tercile": "mid",
+              "upper": 2.5,
+              "n": 1905,
+              "coverage": 82.3
+            },
+            {
+              "tercile": "high",
+              "upper": null,
+              "n": 1874,
+              "coverage": 74.9
+            }
+          ]
+        },
+        {
+          "stat": "threes",
+          "n": 5878,
+          "mae": 0.953,
+          "bias": 0.006,
+          "holdout_mae": 0.8980483307433695,
+          "band_n": 5878,
+          "bands": [
+            {
+              "grade": "On the number",
+              "n": 2024,
+              "pct": 34.4
+            },
+            {
+              "grade": "Close",
+              "n": 1364,
+              "pct": 23.2
+            },
+            {
+              "grade": "Off",
+              "n": 1688,
+              "pct": 28.7
+            },
+            {
+              "grade": "Way off",
+              "n": 802,
+              "pct": 13.6
+            }
+          ],
+          "interval_coverage": 79.4,
+          "interval_n": 5878,
+          "interval_coverage_by_tercile": [
+            {
+              "tercile": "low",
+              "upper": 0.6999999999999998,
+              "n": 1830,
+              "coverage": 82.6
+            },
+            {
+              "tercile": "mid",
+              "upper": 1.3999999999999997,
+              "n": 1956,
+              "coverage": 84.2
+            },
+            {
+              "tercile": "high",
+              "upper": null,
+              "n": 2092,
+              "coverage": 72.1
+            }
+          ]
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-10-03",
+          "stats": {
+            "assists": {
+              "n": 11,
+              "mae": 2.018
+            },
+            "points": {
+              "n": 11,
+              "mae": 5.118
+            },
+            "rebounds": {
+              "n": 11,
+              "mae": 2.9
+            },
+            "threes": {
+              "n": 11,
+              "mae": 0.836
+            }
+          }
+        },
+        {
+          "date": "2026-10-04",
+          "stats": {
+            "assists": {
+              "n": 20,
+              "mae": 1.73
+            },
+            "points": {
+              "n": 20,
+              "mae": 6.53
+            },
+            "rebounds": {
+              "n": 20,
+              "mae": 2.32
+            },
+            "threes": {
+              "n": 20,
+              "mae": 0.935
+            }
+          }
+        },
+        {
+          "date": "2026-10-05",
+          "stats": {
+            "assists": {
+              "n": 55,
+              "mae": 1.48
+            },
+            "points": {
+              "n": 55,
+              "mae": 5.558
+            },
+            "rebounds": {
+              "n": 55,
+              "mae": 2.585
+            },
+            "threes": {
+              "n": 55,
+              "mae": 0.782
+            }
+          }
+        },
+        {
+          "date": "2026-10-06",
+          "stats": {
+            "assists": {
+              "n": 31,
+              "mae": 1.606
+            },
+            "points": {
+              "n": 31,
+              "mae": 5.158
+            },
+            "rebounds": {
+              "n": 31,
+              "mae": 2.09
+            },
+            "threes": {
+              "n": 31,
+              "mae": 0.829
+            }
+          }
+        },
+        {
+          "date": "2026-10-13",
+          "stats": {
+            "assists": {
+              "n": 139,
+              "mae": 1.376
+            },
+            "points": {
+              "n": 139,
+              "mae": 4.581
+            },
+            "rebounds": {
+              "n": 139,
+              "mae": 1.906
+            },
+            "threes": {
+              "n": 139,
+              "mae": 0.858
+            }
+          }
+        },
+        {
+          "date": "2026-10-14",
+          "stats": {
+            "assists": {
+              "n": 189,
+              "mae": 1.425
+            },
+            "points": {
+              "n": 189,
+              "mae": 4.949
+            },
+            "rebounds": {
+              "n": 189,
+              "mae": 1.766
+            },
+            "threes": {
+              "n": 189,
+              "mae": 0.871
+            }
+          }
+        },
+        {
+          "date": "2026-10-15",
+          "stats": {
+            "assists": {
+              "n": 61,
+              "mae": 1.52
+            },
+            "points": {
+              "n": 61,
+              "mae": 4.913
+            },
+            "rebounds": {
+              "n": 61,
+              "mae": 1.848
+            },
+            "threes": {
+              "n": 61,
+              "mae": 1.046
+            }
+          }
+        },
+        {
+          "date": "2026-10-16",
+          "stats": {
+            "assists": {
+              "n": 332,
+              "mae": 1.427
+            },
+            "points": {
+              "n": 332,
+              "mae": 4.747
+            },
+            "rebounds": {
+              "n": 332,
+              "mae": 2.181
+            },
+            "threes": {
+              "n": 332,
+              "mae": 0.884
+            }
+          }
+        },
+        {
+          "date": "2026-10-20",
+          "stats": {
+            "assists": {
+              "n": 68,
+              "mae": 1.41
+            },
+            "points": {
+              "n": 68,
+              "mae": 4.874
+            },
+            "rebounds": {
+              "n": 68,
+              "mae": 1.956
+            },
+            "threes": {
+              "n": 68,
+              "mae": 1.056
+            }
+          }
+        },
+        {
+          "date": "2026-10-21",
+          "stats": {
+            "assists": {
+              "n": 254,
+              "mae": 1.594
+            },
+            "points": {
+              "n": 254,
+              "mae": 5.897
+            },
+            "rebounds": {
+              "n": 254,
+              "mae": 1.998
+            },
+            "threes": {
+              "n": 254,
+              "mae": 0.931
+            }
+          }
+        },
+        {
+          "date": "2026-10-22",
+          "stats": {
+            "assists": {
+              "n": 45,
+              "mae": 1.629
+            },
+            "points": {
+              "n": 45,
+              "mae": 4.593
+            },
+            "rebounds": {
+              "n": 45,
+              "mae": 2.547
+            },
+            "threes": {
+              "n": 45,
+              "mae": 0.867
+            }
+          }
+        },
+        {
+          "date": "2026-10-23",
+          "stats": {
+            "assists": {
+              "n": 277,
+              "mae": 1.534
+            },
+            "points": {
+              "n": 277,
+              "mae": 5.542
+            },
+            "rebounds": {
+              "n": 277,
+              "mae": 2.353
+            },
+            "threes": {
+              "n": 277,
+              "mae": 0.882
+            }
+          }
+        },
+        {
+          "date": "2026-10-24",
+          "stats": {
+            "assists": {
+              "n": 170,
+              "mae": 1.63
+            },
+            "points": {
+              "n": 170,
+              "mae": 5.658
+            },
+            "rebounds": {
+              "n": 170,
+              "mae": 2.066
+            },
+            "threes": {
+              "n": 170,
+              "mae": 1.034
+            }
+          }
+        },
+        {
+          "date": "2026-10-25",
+          "stats": {
+            "assists": {
+              "n": 156,
+              "mae": 1.747
+            },
+            "points": {
+              "n": 156,
+              "mae": 5.639
+            },
+            "rebounds": {
+              "n": 156,
+              "mae": 2.385
+            },
+            "threes": {
+              "n": 156,
+              "mae": 0.969
+            }
+          }
+        },
+        {
+          "date": "2026-10-26",
+          "stats": {
+            "assists": {
+              "n": 212,
+              "mae": 1.488
+            },
+            "points": {
+              "n": 212,
+              "mae": 5.378
+            },
+            "rebounds": {
+              "n": 212,
+              "mae": 2.363
+            },
+            "threes": {
+              "n": 212,
+              "mae": 0.927
+            }
+          }
+        },
+        {
+          "date": "2026-10-27",
+          "stats": {
+            "assists": {
+              "n": 94,
+              "mae": 1.495
+            },
+            "points": {
+              "n": 94,
+              "mae": 6.373
+            },
+            "rebounds": {
+              "n": 94,
+              "mae": 2.076
+            },
+            "threes": {
+              "n": 94,
+              "mae": 1.147
+            }
+          }
+        },
+        {
+          "date": "2026-10-28",
+          "stats": {
+            "assists": {
+              "n": 256,
+              "mae": 1.685
+            },
+            "points": {
+              "n": 256,
+              "mae": 5.793
+            },
+            "rebounds": {
+              "n": 256,
+              "mae": 2.332
+            },
+            "threes": {
+              "n": 256,
+              "mae": 0.974
+            }
+          }
+        },
+        {
+          "date": "2026-10-29",
+          "stats": {
+            "assists": {
+              "n": 66,
+              "mae": 1.845
+            },
+            "points": {
+              "n": 66,
+              "mae": 6.415
+            },
+            "rebounds": {
+              "n": 66,
+              "mae": 2.127
+            },
+            "threes": {
+              "n": 66,
+              "mae": 1.106
+            }
+          }
+        },
+        {
+          "date": "2026-10-30",
+          "stats": {
+            "assists": {
+              "n": 232,
+              "mae": 1.578
+            },
+            "points": {
+              "n": 232,
+              "mae": 6.084
+            },
+            "rebounds": {
+              "n": 232,
+              "mae": 2.181
+            },
+            "threes": {
+              "n": 232,
+              "mae": 1.004
+            }
+          }
+        },
+        {
+          "date": "2026-10-31",
+          "stats": {
+            "assists": {
+              "n": 161,
+              "mae": 1.584
+            },
+            "points": {
+              "n": 161,
+              "mae": 5.656
+            },
+            "rebounds": {
+              "n": 161,
+              "mae": 2.089
+            },
+            "threes": {
+              "n": 161,
+              "mae": 1.047
+            }
+          }
+        },
+        {
+          "date": "2026-11-01",
+          "stats": {
+            "assists": {
+              "n": 89,
+              "mae": 1.754
+            },
+            "points": {
+              "n": 89,
+              "mae": 6.16
+            },
+            "rebounds": {
+              "n": 89,
+              "mae": 2.639
+            },
+            "threes": {
+              "n": 89,
+              "mae": 1.162
+            }
+          }
+        },
+        {
+          "date": "2026-11-02",
+          "stats": {
+            "assists": {
+              "n": 333,
+              "mae": 1.733
+            },
+            "points": {
+              "n": 333,
+              "mae": 6.051
+            },
+            "rebounds": {
+              "n": 333,
+              "mae": 2.352
+            },
+            "threes": {
+              "n": 333,
+              "mae": 1.127
+            }
+          }
+        },
+        {
+          "date": "2026-11-04",
+          "stats": {
+            "assists": {
+              "n": 316,
+              "mae": 1.43
+            },
+            "points": {
+              "n": 316,
+              "mae": 5.43
+            },
+            "rebounds": {
+              "n": 316,
+              "mae": 2.33
+            },
+            "threes": {
+              "n": 316,
+              "mae": 0.908
+            }
+          }
+        },
+        {
+          "date": "2026-11-05",
+          "stats": {
+            "assists": {
+              "n": 52,
+              "mae": 1.637
+            },
+            "points": {
+              "n": 52,
+              "mae": 5.356
+            },
+            "rebounds": {
+              "n": 52,
+              "mae": 2.237
+            },
+            "threes": {
+              "n": 52,
+              "mae": 1.0
+            }
+          }
+        },
+        {
+          "date": "2026-11-06",
+          "stats": {
+            "assists": {
+              "n": 201,
+              "mae": 1.542
+            },
+            "points": {
+              "n": 201,
+              "mae": 5.581
+            },
+            "rebounds": {
+              "n": 201,
+              "mae": 2.146
+            },
+            "threes": {
+              "n": 201,
+              "mae": 0.984
+            }
+          }
+        },
+        {
+          "date": "2026-11-07",
+          "stats": {
+            "assists": {
+              "n": 152,
+              "mae": 1.683
+            },
+            "points": {
+              "n": 152,
+              "mae": 4.886
+            },
+            "rebounds": {
+              "n": 152,
+              "mae": 2.169
+            },
+            "threes": {
+              "n": 152,
+              "mae": 0.893
+            }
+          }
+        },
+        {
+          "date": "2026-11-08",
+          "stats": {
+            "assists": {
+              "n": 160,
+              "mae": 1.349
+            },
+            "points": {
+              "n": 160,
+              "mae": 4.869
+            },
+            "rebounds": {
+              "n": 160,
+              "mae": 1.998
+            },
+            "threes": {
+              "n": 160,
+              "mae": 0.889
+            }
+          }
+        },
+        {
+          "date": "2026-11-09",
+          "stats": {
+            "assists": {
+              "n": 185,
+              "mae": 1.441
+            },
+            "points": {
+              "n": 185,
+              "mae": 4.887
+            },
+            "rebounds": {
+              "n": 185,
+              "mae": 1.939
+            },
+            "threes": {
+              "n": 185,
+              "mae": 0.893
+            }
+          }
+        },
+        {
+          "date": "2026-11-10",
+          "stats": {
+            "assists": {
+              "n": 142,
+              "mae": 1.196
+            },
+            "points": {
+              "n": 142,
+              "mae": 4.448
+            },
+            "rebounds": {
+              "n": 142,
+              "mae": 1.863
+            },
+            "threes": {
+              "n": 142,
+              "mae": 0.858
+            }
+          }
+        },
+        {
+          "date": "2026-11-11",
+          "stats": {
+            "assists": {
+              "n": 222,
+              "mae": 1.322
+            },
+            "points": {
+              "n": 222,
+              "mae": 4.623
+            },
+            "rebounds": {
+              "n": 222,
+              "mae": 1.94
+            },
+            "threes": {
+              "n": 222,
+              "mae": 0.868
+            }
+          }
+        },
+        {
+          "date": "2026-11-12",
+          "stats": {
+            "assists": {
+              "n": 89,
+              "mae": 1.529
+            },
+            "points": {
+              "n": 89,
+              "mae": 4.975
+            },
+            "rebounds": {
+              "n": 89,
+              "mae": 2.228
+            },
+            "threes": {
+              "n": 89,
+              "mae": 0.981
+            }
+          }
+        },
+        {
+          "date": "2026-11-13",
+          "stats": {
+            "assists": {
+              "n": 192,
+              "mae": 1.372
+            },
+            "points": {
+              "n": 192,
+              "mae": 5.507
+            },
+            "rebounds": {
+              "n": 192,
+              "mae": 1.949
+            },
+            "threes": {
+              "n": 192,
+              "mae": 0.999
+            }
+          }
+        },
+        {
+          "date": "2026-11-14",
+          "stats": {
+            "assists": {
+              "n": 107,
+              "mae": 1.447
+            },
+            "points": {
+              "n": 107,
+              "mae": 4.846
+            },
+            "rebounds": {
+              "n": 107,
+              "mae": 2.196
+            },
+            "threes": {
+              "n": 107,
+              "mae": 0.938
+            }
+          }
+        },
+        {
+          "date": "2026-11-15",
+          "stats": {
+            "assists": {
+              "n": 199,
+              "mae": 1.282
+            },
+            "points": {
+              "n": 199,
+              "mae": 5.108
+            },
+            "rebounds": {
+              "n": 199,
+              "mae": 1.93
+            },
+            "threes": {
+              "n": 199,
+              "mae": 1.083
+            }
+          }
+        },
+        {
+          "date": "2026-11-16",
+          "stats": {
+            "assists": {
+              "n": 186,
+              "mae": 1.488
+            },
+            "points": {
+              "n": 186,
+              "mae": 4.481
+            },
+            "rebounds": {
+              "n": 186,
+              "mae": 2.0
+            },
+            "threes": {
+              "n": 186,
+              "mae": 0.81
+            }
+          }
+        },
+        {
+          "date": "2026-11-17",
+          "stats": {
+            "assists": {
+              "n": 103,
+              "mae": 1.37
+            },
+            "points": {
+              "n": 103,
+              "mae": 4.756
+            },
+            "rebounds": {
+              "n": 103,
+              "mae": 2.33
+            },
+            "threes": {
+              "n": 103,
+              "mae": 1.018
+            }
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "stats": {
+            "assists": {
+              "n": 279,
+              "mae": 1.291
+            },
+            "points": {
+              "n": 279,
+              "mae": 4.577
+            },
+            "rebounds": {
+              "n": 279,
+              "mae": 1.959
+            },
+            "threes": {
+              "n": 279,
+              "mae": 0.957
+            }
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "stats": {
+            "assists": {
+              "n": 42,
+              "mae": 1.29
+            },
+            "points": {
+              "n": 42,
+              "mae": 3.25
+            },
+            "rebounds": {
+              "n": 42,
+              "mae": 1.657
+            },
+            "threes": {
+              "n": 42,
+              "mae": 0.662
+            }
+          }
+        }
+      ],
+      "interval_method": "scaled",
+      "interval_level": 0.8,
+      "interval_calibration": "80% ranges calibrated on the trailing 14 game days before it (2269-2269 counted lines per stat). The range on each line is the model's 80% interval, built by scaled conformal prediction from the counted record itself: each game day's ranges are calibrated only on counted lines from game days before it, with the width scaled by the size of the projection -- bigger lines get wider ranges. An interval is never carried across from an older day's calibration."
     }
   },
   "manifest": {
